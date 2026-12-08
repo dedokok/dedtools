@@ -5,6 +5,7 @@ import com.dedokok.events.Cancellable;
 import com.dedokok.systems.modules.Feature.CoreProtectTweaks;
 import com.dedokok.systems.modules.Modules;
 import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 
@@ -90,6 +91,18 @@ public class CoreProtectOnMessage {
     ));
     static HashMap<MessagesTypes,String>messagesTypes = new HashMap<>();
     public boolean onMessage(Component message, boolean overlay){
+        //if(!CoreProtectTweaks.waitResults)return true;
+//        if(message.getString().contains("position")){
+//            int a = 0;
+//            a++;
+//            ClickEvent clickEvent = message.getSiblings().get(0).getStyle().getClickEvent();
+//            ClickEvent.CopyToClipboard clickEventCopy = (ClickEvent.CopyToClipboard) clickEvent;
+//            String time = clickEventCopy.value();
+//            long time_long =  Long.parseLong(time.substring(0, time.length() - 1));
+//        }
+
+
+
         CoreProtectTweaks.Languages lang = Modules.get().get(CoreProtectTweaks.class).timeZoneSetting.get();
         messagesTypes = lang == CoreProtectTweaks.Languages.ENG ? messagesTypesENG : messagesTypesRU;
         cancelled = false;

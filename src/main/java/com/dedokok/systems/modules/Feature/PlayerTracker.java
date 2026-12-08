@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -102,19 +103,19 @@ public class PlayerTracker extends Module {
             .name("player-list")
             .description("List of tracked players")
             .renderer(StarscriptTextBoxRenderer.class)
-                .onChanged(value->{
-                    ArrayList<String>names = new ArrayList<>();
-                    for(PlayerNote playerNote : value){
-                        names.add(playerNote.username);
+            .onChanged(value->{
+                ArrayList<String>names = new ArrayList<>();
+                for(PlayerNote playerNote : value){
+                    names.add(playerNote.username);
+                }
+                for(PlayerNote playerNote : Modules.get().get(PlayersNoteBook.class).playerNotesSetting.get()){
+                    if(!names.contains(playerNote.username)){
+                        value.add(playerNote);
                     }
-                    for(PlayerNote playerNote : Modules.get().get(PlayersNoteBook.class).playerNotesSetting.get()){
-                        if(!names.contains(playerNote.username)){
-                            value.add(playerNote);
-                        }
-                    }
-                    Modules.get().get(PlayersNoteBook.class).playerNotesSetting.set(value);
-                })
-                .isTracker(true)
+                }
+                Modules.get().get(PlayersNoteBook.class).playerNotesSetting.set(value);
+            })
+            .isTracker(true)
             .build()
     );
 
@@ -154,7 +155,7 @@ public class PlayerTracker extends Module {
     @EventHandler
     public void onTick(TickEvent.Post event){
         ticks++;
-        if(ticks%2!=0)return;
+        if(ticks<10)return;
         ticks=0;
         if (mc.player == null) {
 
@@ -179,7 +180,7 @@ public class PlayerTracker extends Module {
             String name = note.username;
             boolean online = isOnline(name);
             if (!online) continue;
-            int color = online ? 0xFF55FF55 : 0xFFFF5555;
+            //int color = online ? 0xFF55FF55 : 0xFFFF5555;
             onlinePlayers.add(note);
         }
 
@@ -194,6 +195,7 @@ public class PlayerTracker extends Module {
         }
 
         for (String name : currentOnline) {
+            //System.out.println(name);
             if (!previouslyOnline.contains(name)) {
                 onPlayerJoined(name);
             }
@@ -204,7 +206,12 @@ public class PlayerTracker extends Module {
     }
 
     public boolean isTracked(String name){
-        return playerListSetting.get().contains(name);
+        for(PlayerNote playerNote : playerListSetting.get()){
+            if(playerNote.username.equals(name)){
+                return true;
+            }
+        }
+        return false;
     }
 
     private void onPlayerJoined(String name) {

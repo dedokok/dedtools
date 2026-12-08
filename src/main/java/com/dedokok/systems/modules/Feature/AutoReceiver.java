@@ -11,7 +11,7 @@ import com.dedokok.gui.widgets.pressable.WButton;
 import com.dedokok.gui.widgets.pressable.WMinus;
 import com.dedokok.systems.modules.Categories;
 import com.dedokok.systems.modules.Feature.AutoReveiver.AutoReceiveBlock;
-import com.dedokok.systems.modules.Feature.AutoReveiver.InstructionFactory;
+import com.dedokok.systems.modules.Feature.AutoReveiver.AutoReceiveFactory;
 import com.dedokok.systems.modules.Module;
 import com.dedokok.utils.classes.SendMessagesTypes;
 import com.dedokok.utils.misc.text.MessageToSend;
@@ -38,7 +38,7 @@ public class AutoReceiver extends Module {
 
     public static ArrayList<MessageToSend>messagesToSend = new ArrayList<>();
     public static List<AutoReceiveBlock> messages = new ArrayList<>();
-    private final InstructionFactory factory = new InstructionFactory();
+    private final AutoReceiveFactory factory = new AutoReceiveFactory();
 
 
 
@@ -84,18 +84,18 @@ public class AutoReceiver extends Module {
         for (AutoReceiveBlock instruction : messages) {
             CompoundTag mTag = new CompoundTag();
             mTag.putString("type", instruction.getTypeName());
-            mTag.put("instruction", instruction.toTag());
+            mTag.put("receive", instruction.toTag());
 
 
             list.add(mTag);
         }
-        tag.put("instructions", list);
+        tag.put("receives", list);
         return tag;
     }
 
-    public static List<AutoReceiveBlock> readInstructionsFromTag(CompoundTag tag, InstructionFactory factory) {
-        List<AutoReceiveBlock> instructions = new ArrayList<>();
-        ListTag list = tag.getListOrEmpty("instructions");
+    public static List<AutoReceiveBlock> readInstructionsFromTag(CompoundTag tag, AutoReceiveFactory factory) {
+        List<AutoReceiveBlock> receives = new ArrayList<>();
+        ListTag list = tag.getListOrEmpty("receives");
 
         for (Tag tagII : list) {
             CompoundTag tagI = (CompoundTag) tagII;
@@ -103,13 +103,13 @@ public class AutoReceiver extends Module {
             AutoReceiveBlock instruction = factory.createInstruction(type);
 
             if (instruction != null) {
-                CompoundTag instructionTag = (CompoundTag) tagI.get("instruction");
+                CompoundTag instructionTag = (CompoundTag) tagI.get("receive");
                 if (instructionTag != null) instruction.fromTag(instructionTag);
-                instructions.add(instruction);
+                receives.add(instruction);
             }
         }
 
-        return instructions;
+        return receives;
     }
     public Module fromTag(CompoundTag tag) {
         super.fromTag(tag);
@@ -169,8 +169,6 @@ public class AutoReceiver extends Module {
             messages.clear();
             fillWidget(theme, list);
         };
-
-        //MeteoristConfigManager.configManager(theme, list, this);
     }
 
 
@@ -226,7 +224,6 @@ public class AutoReceiver extends Module {
         //}
         mc.gui.hud.setTitle(Component.literal("Sent message").withStyle(ChatFormatting.GREEN));
         mc.gui.hud.setTimes(10, 70, 20);
-        //mc.player.connection.sendChat(message);
     }
 
 

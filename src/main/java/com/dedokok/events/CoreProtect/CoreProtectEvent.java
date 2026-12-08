@@ -144,7 +144,6 @@ public class CoreProtectEvent {
 
 
         public static RowBlockBreak get(MessagesTypes type, Component message,String username, long time, String block) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -167,7 +166,6 @@ public class CoreProtectEvent {
 
 
         public static RowItem get(MessagesTypes type, Component message,String username, long time, String item, int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -189,7 +187,6 @@ public class CoreProtectEvent {
         public int amount;
 
         public static RowItemPickup get(MessagesTypes type, Component message,String username, long time, String item, int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -212,7 +209,6 @@ public class CoreProtectEvent {
 
 
         public static RowItemDrop get(MessagesTypes type, Component message,String username, long time, String item, int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -234,7 +230,6 @@ public class CoreProtectEvent {
         public int amount;
 
         public static RowItemThrew get(MessagesTypes type, Component message,String username, long time, String item,  int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -256,7 +251,6 @@ public class CoreProtectEvent {
 
 
         public static RowSession get(MessagesTypes type, Component message,String username, long time) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -275,7 +269,6 @@ public class CoreProtectEvent {
 
 
         public static RowSessionJoin get(MessagesTypes type, Component message,String username, long time) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -294,7 +287,6 @@ public class CoreProtectEvent {
 
 
         public static RowSessionExit get(MessagesTypes type, Component message,String username, long time) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -376,7 +368,7 @@ public class CoreProtectEvent {
         public String username;
         public long time;
         public String entity;
-        public static RowKill get(MessagesTypes type, Component message,String username, long time, String entity) {            INSTANCE.setCancelled(false);
+        public static RowKill get(MessagesTypes type, Component message,String username, long time, String entity) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -395,7 +387,7 @@ public class CoreProtectEvent {
         public String username;
         public long time;
         public String newUsername;
-        public static RowUsername get(MessagesTypes type, Component message,String username, long time, String newUsername) {            INSTANCE.setCancelled(false);
+        public static RowUsername get(MessagesTypes type, Component message,String username, long time, String newUsername) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -415,7 +407,7 @@ public class CoreProtectEvent {
         public String username;
         public long time;
         public String text;
-        public static RowText get(MessagesTypes type, Component message,String username, long time,  String text) {            INSTANCE.setCancelled(false);
+        public static RowText get(MessagesTypes type, Component message,String username, long time,  String text) {   
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -435,7 +427,6 @@ public class CoreProtectEvent {
         public long time;
         public String clicked;
         public static RowClick get(MessagesTypes type, Component message,String username, long time,  String clicked) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -455,7 +446,6 @@ public class CoreProtectEvent {
         public String item;
         public int amount;
         public static RowContainer get(MessagesTypes type, Component message,String username, long time,  String item, int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -476,7 +466,6 @@ public class CoreProtectEvent {
         public String item;
         public int amount;
         public static RowContainerAdd get(MessagesTypes type, Component message,String username, long time,  String item,  int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -497,7 +486,6 @@ public class CoreProtectEvent {
         public String item;
         public int amount;
         public static RowContainerRemove get(MessagesTypes type, Component message,String username, long time,  String item,  int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.username = username;
@@ -554,7 +542,6 @@ public class CoreProtectEvent {
         public Component message;
         public int amount;
         public static SystemFoundRowsAmount get(MessagesTypes type, Component message, int amount) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.amount = amount;
@@ -569,7 +556,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemWaitLookup get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -582,7 +568,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemPleaseWait get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -595,7 +580,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemResults get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -613,7 +597,6 @@ public class CoreProtectEvent {
         public String world;
 
         public static SystemCords get(MessagesTypes type, Component message, int x, int y, int z, String world) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;
@@ -633,7 +616,6 @@ public class CoreProtectEvent {
         public int pageMin;
         public int pageMax;
         public static SystemPages get(MessagesTypes type, Component message,  int pageNow, int pageMax) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.pageNow = pageNow;
@@ -651,7 +633,6 @@ public class CoreProtectEvent {
         public int pageMin;
         public int pageMax;
         public static SystemPagesNext get(MessagesTypes type, Component message,  int pageNow, int pageMax) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.pageNow = pageNow;
@@ -668,7 +649,6 @@ public class CoreProtectEvent {
         public int pageMin;
         public int pageMax;
         public static SystemPagesBack get(MessagesTypes type, Component message,  int pageNow, int pageMax) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.pageNow = pageNow;
@@ -684,7 +664,6 @@ public class CoreProtectEvent {
         public int pageNow;
         public int pageMax;
         public static SystemPagesBoth get(MessagesTypes type, Component message,  int pageNow, int pageMax) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.pageNow = pageNow;
@@ -698,7 +677,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemEnabled get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -711,7 +689,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemDisabled get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -724,7 +701,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemDataBaseBusy get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -738,7 +714,6 @@ public class CoreProtectEvent {
         public Component message;
         public String block;
         public static SystemNoData get(MessagesTypes type, Component message, String block) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.block = block;
@@ -752,7 +727,6 @@ public class CoreProtectEvent {
         public MessagesTypes type;
         public Component message;
         public static SystemNothingFound get(MessagesTypes type, Component message) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             return INSTANCE;
@@ -769,7 +743,6 @@ public class CoreProtectEvent {
         public int z;
         public String world;
         public static SystemTeleport get(MessagesTypes type, Component message, int x, int y, int z, String world) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;
@@ -792,7 +765,6 @@ public class CoreProtectEvent {
         public int y;
         public int z;
         public static SystemInspector get(MessagesTypes type, Component message, int x, int y, int z) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;
@@ -810,7 +782,6 @@ public class CoreProtectEvent {
         public int y;
         public int z;
         public static SystemInspectorCords get(MessagesTypes type, Component message, int x, int y, int z) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;
@@ -827,7 +798,6 @@ public class CoreProtectEvent {
         public int y;
         public int z;
         public static SystemInspectorContainer get(MessagesTypes type, Component message, int x, int y, int z) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;
@@ -844,7 +814,6 @@ public class CoreProtectEvent {
         public int y;
         public int z;
         public static SystemInspectorInteraction get(MessagesTypes type, Component message, int x, int y, int z) {            INSTANCE.setCancelled(false);
-            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.x = x;

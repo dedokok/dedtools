@@ -354,12 +354,17 @@ public class BlockBreakFinder extends Module {
             return;
         }
         commandCooldown++;
-        if(commandCooldown>= timeBetweenCommandsSetting.get()){
+        System.out.println("commandCooldown++ = "+commandCooldown);
+        int timeBetw = timeBetweenCommandsSetting.get();
+        if(commandCooldown>= timeBetw){
             if(!isSentLookupCommand){
                 sendCoreProtectLookupCommand();
             }
             else{
                 if(pageNow<=maxPages && isHandledEndMessage){
+                    System.out.println("вызов sendList. commandColdown = "+commandCooldown+". TimeBetw = "+timeBetw);
+
+                    System.out.println("вызов sendList. pageNow = "+pageNow+". maxPages = "+maxPages + ". isHandledEndMessage = "+isHandledEndMessage);
                     sendListCommand();
                 }
             }
@@ -730,7 +735,6 @@ public class BlockBreakFinder extends Module {
             sendCommand(command);
         }
         else{
-
             if(isHandledRowsCountMessage) {
                 mc.player.sendOverlayMessage(Component.literal("Send coreprotect lookup command").withColor(TextColor.GREEN));
                 sendCommand(command);
@@ -760,14 +764,17 @@ public class BlockBreakFinder extends Module {
 
 
     public void sendListCommand(){
-//        if(pageNow == maxPages-1){
-//            pageNow++;
-//        }
         if(mc != null && mc.player != null) {
+
             mc.player.connection.sendCommand("co l " + pageNow);
             mc.player.sendOverlayMessage(Component.literal("Получил страницу " + pageNow).withColor(TextColor.GREEN));
             commandCooldown = 0;
+            System.out.println("Отправил /co l "+pageNow +". commandCooldown = "+commandCooldown);
         }
+        else{
+            System.out.println("не смог отправить /co l. commandCooldown = "+commandCooldown);
+        }
+
     }
 
 

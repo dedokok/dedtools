@@ -6,11 +6,11 @@ import com.dedokok.gui.WidgetScreen;
 import java.util.HashMap;
 import java.util.Map;
 
-public class InstructionFactory {
+public class AutoReceiveFactory {
     private final Map<String, Factory> factories;
     public WidgetScreen screen = null;
 
-    public InstructionFactory() {
+    public AutoReceiveFactory() {
         factories = new HashMap<>();
         factories.put(AutoReceiveBlock.type, AutoReceiveBlock::new);
     }

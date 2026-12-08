@@ -162,6 +162,10 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
     }
 
     public void removeHistory(HistoryRecordClass record) {
+        if(connection==null){
+            System.out.println("connection is null");
+            return;
+        }
         Thread.startVirtualThread(() -> {
             history.remove(record);
             String sql = "DELETE FROM rows WHERE history_id = ?";
@@ -250,6 +254,10 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
     //ArrayList<HistoryRecordClass> history = null
     //получить список обезьян
     public void getHistories(){
+        if(connection==null){
+            System.out.println("connection is null");
+            return;
+        }
        // ArrayList<HistoryRecordClass> monkeyList = new ArrayList<>();
         String sql = "SELECT * FROM history ORDER BY id DESC";
         try (PreparedStatement pstmt = connection.prepareStatement(sql)){

@@ -6,6 +6,7 @@
 package com.dedokok.systems.modules;
 
 import com.dedokok.DedTools;
+import com.dedokok.events.AuxProtect.AuxProtectOnMessage;
 import com.dedokok.events.CoreProtect.CoreProtectOnMessage;
 import com.dedokok.systems.modules.Feature.*;
 import com.dedokok.systems.modules.Feature.AutoReceiver;
@@ -84,14 +85,18 @@ public class Modules extends System<Modules> {
         ClientReceiveMessageEvents.GAME.register(aR::onGameMessage);
         //ClientReceiveMessageEvents.MODIFY_GAME.register(CCM::onGameMessage);
 
-        AuxProtectClickTeleport APCT = new AuxProtectClickTeleport();
-        ClientReceiveMessageEvents.MODIFY_GAME.register(APCT::onGameMessage);
+        //AuxProtectClickTeleport APCT = new AuxProtectClickTeleport();
+        //ClientReceiveMessageEvents.MODIFY_GAME.register(APCT::onGameMessage);
 
         MessageAnnouncement MA = new MessageAnnouncement();
         ClientReceiveMessageEvents.GAME.register(MA::onGameMessage);
 
         CoreProtectOnMessage CPOM = new CoreProtectOnMessage();
         ClientReceiveMessageEvents.ALLOW_GAME.register(CPOM::onMessage);
+
+        AuxProtectOnMessage APOM = new AuxProtectOnMessage();
+        ClientReceiveMessageEvents.ALLOW_GAME.register(APOM::onMessage);
+
 
 
 
@@ -100,7 +105,7 @@ public class Modules extends System<Modules> {
         //add(CCM);
         add(new BlockBreakFinder());
         add(DP);
-        add(APCT);
+        //add(APCT);
         add(MA);
 
         add(new ShowRepairCost());
@@ -122,6 +127,9 @@ public class Modules extends System<Modules> {
         CoreProtectTweaks tM = new CoreProtectTweaks();
         ClientSendMessageEvents.MODIFY_COMMAND.register(tM::onCommand);
         add(tM);
+
+
+
     }
 
 

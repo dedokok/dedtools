@@ -1,8 +1,8 @@
 package com.dedokok.systems.modules.Feature;
 
 import com.dedokok.DedTools;
+import com.dedokok.events.AuxProtect.AuxProtectEvent;
 import com.dedokok.events.CoreProtect.CoreProtectEvent;
-import com.dedokok.events.CoreProtect.CoreProtectOnMessage;
 import com.dedokok.events.packets.PacketEvent;
 import com.dedokok.events.render.Render3DEvent;
 import com.dedokok.events.world.TickEvent;
@@ -16,8 +16,6 @@ import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
 import com.dedokok.utils.classes.CoreProtect.RowFromRecordClass;
 import com.dedokok.utils.render.color.Color;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
-import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 
 import java.io.File;
@@ -29,7 +27,7 @@ import java.util.regex.Pattern;
 
 public class CoreProtectTweaks extends Module {
     public CoreProtectTweaks() {
-        super(Categories.Feature, "CoreProtectTweaks", "Tweaks for coreprotect",null);
+        super(Categories.Feature, "AuxCoreProtectTweaks", "Tweaks for aux/coreprotect",null);
         runInMainMenu=true;
     }
     ArrayList<RowFromRecordClass>rows = new ArrayList<>();
@@ -37,7 +35,7 @@ public class CoreProtectTweaks extends Module {
     HistoryRecordClass history_now = new HistoryRecordClass();
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
     int ticksAfterLastMessage = 0;
-    boolean waitResults = false;
+    public static boolean waitResults = false;
     public static int maxId = -1;
     public boolean isEdit = false;
     public static int ticksAfterTp = 0;
@@ -110,12 +108,17 @@ public class CoreProtectTweaks extends Module {
         RU
     }
 
+
+
+
     int countrows = 0;
     int countcheckedrows= 0;
     @EventHandler
-    public void onRowMessage(CoreProtectEvent.Row event){
+    public void onCPRowMessage(CoreProtectEvent.Row event){
         countrows++;
         if(!waitResults) return;
+        count_ticks=0;
+        ticks_client=0;
         countcheckedrows++;
         history_now.rowsAmount++;
         ticksAfterLastMessage=0;
@@ -125,6 +128,28 @@ public class CoreProtectTweaks extends Module {
         System.out.println(rows.size() +" " +countrows + " "+ countcheckedrows);
 //        history.add(history_now);
        // rows.add(new RowFromRecordClass(event));
+    }
+    int counted_messages_count = 0;
+
+    @EventHandler
+    public void onAPRowMessage(AuxProtectEvent.Row event){
+
+        if(waitResults && event.type==MessagesTypes.rowAPPos){
+            counted_messages_count++;
+            System.out.println("Зарегал "+counted_messages_count+". tick = "+count_ticks);
+        }
+
+        countrows++;
+        if(!waitResults) return;
+        count_ticks=0;
+        ticks_client=0;
+        countcheckedrows++;
+        history_now.rowsAmount++;
+        ticksAfterLastMessage=0;
+        RowFromRecordClass newRow = new RowFromRecordClass(event);
+        newRow.message = newRow.message.replaceAll("§.","");
+        rows.add(newRow);
+        //System.out.println(rows.size() +" " +countrows + " "+ countcheckedrows);
     }
 
     @EventHandler
@@ -143,7 +168,16 @@ public class CoreProtectTweaks extends Module {
     }
 
     @EventHandler
-    public void onCordsMessage(CoreProtectEvent.SystemCords event){
+    public void onCordsMessageCP(CoreProtectEvent.SystemCords event){
+        if(!waitResults || rows.isEmpty()) return;
+        rows.getLast().x = event.x;
+        rows.getLast().y = event.y;
+        rows.getLast().z = event.z;
+        rows.getLast().world = event.world;
+    }
+
+    @EventHandler
+    public void onCordsMessageAP(AuxProtectEvent.SystemCords event){
         if(!waitResults || rows.isEmpty()) return;
         rows.getLast().x = event.x;
         rows.getLast().y = event.y;
@@ -172,6 +206,15 @@ public class CoreProtectTweaks extends Module {
         waitResults = true;
     }
 
+
+
+    int ticks_client = 0;
+    @EventHandler
+    public void onTickClient(TickEvent.Post event){
+        if(waitResults){
+            ticks_client++;
+        }
+    }
 
     static boolean checkedMaxId = false;
     @EventHandler
@@ -203,12 +246,25 @@ public class CoreProtectTweaks extends Module {
 
             if(!waitResults){
                 count_ticks=0;
+                ticks_client=0;
                 //System.out.println("start getting");
                 waitResults = true;
             }
-
         }
-        //System.out.println("пакет чата "+rows.size());
+    }
+
+    @EventHandler
+    public void onMessageAP(AuxProtectEvent.SystemResults event){
+
+        //if(event.type==MessagesTypes.systemAPSearching){
+
+            if(!waitResults){
+                count_ticks=0;
+                ticks_client=0;
+                //System.out.println("start getting");
+                waitResults = true;
+            }
+        //}
     }
 
     public void getMaxId(){
@@ -259,13 +315,18 @@ public class CoreProtectTweaks extends Module {
     @EventHandler
     public void onPacket(PacketEvent.Send event){
         if(event.packet instanceof ServerboundChatCommandPacket packet){
-            if(isFind("(co|coreprotect) (lookup|l).+rows",packet.command()) || isFind("(co|coreprotect) near",packet.command())){
+            if(isFind("(co|coreprotect) (lookup|l) \\D",packet.command()) || isFind("(co|coreprotect) near",packet.command()) ||
+                    isFind("(ap|auxprotect) lookup \\D",packet.command())
+            ){
                 ticksAfterLastMessage = 0;
                 history_now = new HistoryRecordClass();
                 history_now.command=packet.command();
                 //waitResults = true;
             }
-            else if(isFind("^co l \\d",packet.command())){
+            else if(isFind("^co l \\d",packet.command()) ||
+                isFind("^ap l \\d",packet.command()) ||
+                    isFind("^auxprotect l \\d",packet.command())
+            ){
                 //waitResults=true;
                 isEdit=true;
                 ticksAfterLastMessage = 0;
@@ -362,6 +423,10 @@ public class CoreProtectTweaks extends Module {
 
     //подключение к бд обезьян
     public static void connectDB() {
+//        if(connection==null){
+//            System.out.println("connection is null");
+//            return;
+//        }
         try {
             File dbFile = new File(DedTools.FOLDER, "coreprotect_log.db");
             String url = "jdbc:sqlite:"+dbFile.getAbsolutePath();
@@ -372,6 +437,7 @@ public class CoreProtectTweaks extends Module {
         }
     }
     public static void checkDataBase() {
+
         File dbFile = new File(DedTools.FOLDER, "coreprotect_log.db");
         if (dbFile.exists()) {
             connectDB();
@@ -385,6 +451,10 @@ public class CoreProtectTweaks extends Module {
 
     public synchronized void insertHistory(HistoryRecordClass history_now) {
         isPastedHistoryInDB=false;
+        if(connection==null){
+            System.out.println("connection is null");
+            return;
+        }
         Thread.startVirtualThread(() -> {
             String sql = "INSERT OR REPLACE INTO history(id, command, rows_amount) VALUES (?, ?,?)";
             try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -411,6 +481,10 @@ public class CoreProtectTweaks extends Module {
     boolean isPastedHistoryInDB = false;
     public void insertRow(int history_id, int maxRowId) {
         isPastedRowsInDB=false;
+        if(connection==null){
+            System.out.println("connection is null");
+            return;
+        }
         Thread.startVirtualThread(() -> {
             String sql = "INSERT INTO rows(id,history_id, type, message,username,time,block,item,entity,new_username,text," +
                     "clicked,amount,x,y,z,world,page_now,page_max) VALUES (?,?,?, ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -527,12 +601,14 @@ public class CoreProtectTweaks extends Module {
 
                     if(waitResults){
                         count_ticks++;
+                        //System.out.println("Тик: + "+count_ticks+". Сообщения в тике: " + counted_messages_count);
                         //System.out.println("пакет тика "+count_ticks);
                         //сделал методом тыка. Из-за того, что посреди нескольких results от корпротекта могут быть вставки пакетов тиков, пришлось сделать фору в 5 тиков
-                        if(count_ticks>4) {
+                        if(count_ticks>4 && ticks_client>4) {
                             waitResults = false;
                             stop();
                             count_ticks=0;
+                            ticks_client=0;
                         }
                     }
                     //mc.player.sendSystemMessage(Component.literal("пакет тика"));

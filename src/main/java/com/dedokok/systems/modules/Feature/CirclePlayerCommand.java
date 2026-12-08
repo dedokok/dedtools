@@ -1,5 +1,6 @@
 package com.dedokok.systems.modules.Feature;
 
+import com.dedokok.events.AuxProtect.AuxProtectEvent;
 import com.dedokok.events.meteor.MouseClickEvent;
 
 import com.dedokok.events.render.Render2DEvent;
@@ -158,6 +159,15 @@ public class CirclePlayerCommand extends Module {
 
     Entity hover_entity = null;
     private Entity target_entity = null;
+
+    @EventHandler
+    public void rowEvent(AuxProtectEvent.Row event){
+         System.out.println("row event "+event.type);
+    }
+    @EventHandler
+    public void rowPosEvent(AuxProtectEvent.RowPos event){
+        System.out.println("rowPos event "+event.type);
+    }
 
 
     @EventHandler
