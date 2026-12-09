@@ -3,7 +3,7 @@ package com.dedokok.gui;
  * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
  * Copyright (c) Meteor Development.
  */
-import com.dedokok.gui.screens.OreVeinsScreenTab;
+import com.dedokok.gui.screens.CoreAuxProtectScreen;
 import com.dedokok.gui.tabs.TabScreen;
 import com.dedokok.gui.widgets.containers.WTable;
 
@@ -21,6 +21,7 @@ import com.dedokok.renderer.Texture;
 import com.dedokok.renderer.text.TextRenderer;
 import com.dedokok.settings.Settings;
 import com.dedokok.systems.modules.Module;
+import com.dedokok.utils.classes.CoreProtect.LangClass;
 import com.dedokok.utils.misc.ISerializable;
 import com.dedokok.utils.misc.Keybind;
 import com.dedokok.utils.misc.Names;
@@ -30,8 +31,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public abstract class GuiTheme implements ISerializable<GuiTheme> {
@@ -144,6 +145,16 @@ public abstract class GuiTheme implements ISerializable<GuiTheme> {
         T[] values = (T[]) klass.getEnumConstants();
         return dropdown(values, value);
     }
+
+    // Новый перегруженный метод для строк
+    public WDropdown<String> dropdownString(LangClass lang, ArrayList<LangClass> allLangs) {
+        String[]langs = new String[allLangs.size()];
+        for (int i = 0; i < allLangs.size(); i++) {
+            langs[i] = allLangs.get(i).lang_name;
+        }
+        return dropdown(langs, lang.lang_name);
+    }
+
 
 //    public <T extends List<?>> WDropdown<T> dropdownList(List<String> value) {
 ////        Class<?> klass = value.getDeclaringClass();
@@ -266,14 +277,14 @@ public abstract class GuiTheme implements ISerializable<GuiTheme> {
         return new ModuleScreen(this, module);
     }
 
-    public TabScreen oreVeinsScreen(){
-        return new OreVeinsScreenTab(this);
-    }
+//    public TabScreen oreVeinsScreen(){
+//        return new CoreAuxProtectScreen(this);
+//    }
 
 
-    public boolean isOreVeinsScreen(Screen screen) {
-        return screen instanceof OreVeinsScreenTab;
-    }
+//    public boolean isOreVeinsScreen(Screen screen) {
+//        return screen instanceof CoreAuxProtectScreen;
+//    }
 
 
     // Colors

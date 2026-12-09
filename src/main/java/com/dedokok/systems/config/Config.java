@@ -27,6 +27,7 @@ public class Config extends System<Config> {
     public final Settings settings = new Settings();
 
     private final SettingGroup sgVisual = settings.createGroup("Visual");
+    //private final SettingGroup sgCoreAuxProtect = settings.createGroup("CoreAuxProtect");
     private final SettingGroup sgModules = settings.createGroup("Modules");
     private final SettingGroup sgChat = settings.createGroup("Chat");
     private final SettingGroup sgMisc = settings.createGroup("Misc");
@@ -131,6 +132,14 @@ public class Config extends System<Config> {
         .defaultValue(true)
         .build()
     );
+
+
+    //CoreAuxProtect
+
+
+
+
+
 
     // Modules
 

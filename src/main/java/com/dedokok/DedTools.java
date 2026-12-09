@@ -2,9 +2,11 @@ package com.dedokok;
 
 //import com.dedokok.addons.AddonManager;
 //import com.dedokok.addons.MeteorAddon;
+import com.dedokok.events.AuxProtect.AuxProtectEvent;
 import com.dedokok.events.game.OpenScreenEvent;
 import com.dedokok.events.meteor.KeyInputEvent;
 import com.dedokok.events.meteor.MouseClickEvent;
+import com.dedokok.events.meteor.SaveSettingsEvent;
 import com.dedokok.events.world.TickEvent;
 import com.dedokok.gui.GuiThemes;
 import com.dedokok.gui.WidgetScreen;
@@ -144,6 +146,7 @@ public class DedTools implements ClientModInitializer {
 		if(isStartedCountt && ticks >= 200) {
 			Systems.save();
 			ticks = 0;
+			DedTools.EVENT_BUS.post(SaveSettingsEvent.get());
 		}
 //		if (mc.gui.screen() == null && mc.gui.overlay() == null && KeyBinds.OPEN_COMMANDS.consumeClick()) {
 //			mc.gui.setScreen(new ChatScreen(Config.get().prefix.get(), true));

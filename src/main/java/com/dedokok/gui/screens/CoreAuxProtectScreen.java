@@ -1,16 +1,20 @@
 package com.dedokok.gui.screens;
 
 import com.dedokok.gui.GuiTheme;
+import com.dedokok.gui.GuiThemes;
+import com.dedokok.gui.tabs.Tab;
 import com.dedokok.gui.tabs.TabScreen;
 import com.dedokok.gui.tabs.Tabs;
+import com.dedokok.gui.tabs.WindowTabScreen;
 import com.dedokok.gui.utils.Cell;
 import com.dedokok.gui.widgets.WItemWithLabel;
+import com.dedokok.gui.widgets.WLabel;
 import com.dedokok.gui.widgets.containers.*;
+import com.dedokok.gui.widgets.input.WDropdown;
 import com.dedokok.gui.widgets.input.WTextBox;
 import com.dedokok.gui.widgets.pressable.WButton;
 import com.dedokok.systems.config.Config;
 import com.dedokok.systems.modules.Category;
-import com.dedokok.systems.modules.Feature.BlockBreakFinder;
 import com.dedokok.systems.modules.Module;
 import com.dedokok.systems.modules.Modules;
 import com.dedokok.utils.classes.Row;
@@ -32,22 +36,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
+import static com.dedokok.DedTools.mc;
 import static com.dedokok.systems.modules.Feature.BlockBreakFinder.unpack;
 import static com.dedokok.utils.Utils.getWindowHeight;
 import static com.dedokok.utils.Utils.getWindowWidth;
 import static org.lwjgl.glfw.GLFW.*;
 
-public class OreVeinsScreenTab extends TabScreen {
+public class CoreAuxProtectScreen extends WindowTabScreen {
 
     private WCategoryController controller;
     private WWindow searchWindow;
     private WTextBox searchTextBox;
-    private static HashMap<Long, Row> rows = new HashMap<>();
+    //private static HashMap<Long, Row> rows = new HashMap<>();
 
-    public OreVeinsScreenTab(GuiTheme theme) {
-        super(theme, Tabs.get().getFirst());
+    public CoreAuxProtectScreen(GuiTheme theme, Tab tab) {
+        super(theme, tab);
     }
-
+    private WContainer settingsContainer;
     @Override
     public void initWidgets() {
         //controller = add(new WCategoryController()).widget();
@@ -57,7 +62,12 @@ public class OreVeinsScreenTab extends TabScreen {
         help.add(theme.label("Left click - Toggle module"));
         help.add(theme.label("Right click - Open module settings"));
 
-        WTable table = add(theme.table()).pad(3).bottom().widget();
+        //WTable table = add(theme.table()).pad(3).top().widget();
+
+        //WHorizontalList opts = add(theme.horizontalList()).expandX().widget();
+        settingsContainer = add(theme.verticalList()).expandX().widget();
+        WLabel label_name = settingsContainer.add(theme.label("CoreProtect Settings")).expandX().widget();
+
 
     }
     @Override
@@ -66,44 +76,8 @@ public class OreVeinsScreenTab extends TabScreen {
         //controller.refresh();
     }
 
-    public void setRows(HashMap<Long, Row> rows) {
-        OreVeinsScreenTab.rows = rows;
-    }
 
 
-    private WTable table;
-    public void setVeins(HashMap<Long, Row> rows){
-        for (long coords : rows.keySet()) {
-            //if (setting.filter != null && !setting.filter.test(block)) continue;
-            //if (skipValue(block)) continue;
-            Row row =  rows.get(coords);
-
-            int[] coords_mass = unpack(coords);
-            int x = coords_mass[0], y = coords_mass[1], z = coords_mass[2];
-
-            Identifier itemId = Identifier.parse(row.getBlock());
-
-
-            Item row_item = BuiltInRegistries.ITEM.get(itemId)
-                    .map(Holder.Reference::value)
-                    .orElseThrow(() -> new IllegalArgumentException("Unknown item: " + itemId));
-
-            ItemStack stack = new ItemStack(row_item);
-
-
-            WItemWithLabel item = theme.itemWithLabel(stack, row.getBlock());
-            //if (!filterText.isEmpty() && !Strings.CI.contains(item.getLabelText(), filterText)) continue;
-            table.add(item);
-
-            WButton select = table.add(theme.button("Select")).expandCellX().right().widget();
-            select.action = () -> {
-                //setting.set(block);
-                onClose();
-            };
-
-            table.row();
-        }
-    }
 
 
     protected WWindow createCategory(WContainer c, Category category, List<com.dedokok.systems.modules.Module> moduleList) {

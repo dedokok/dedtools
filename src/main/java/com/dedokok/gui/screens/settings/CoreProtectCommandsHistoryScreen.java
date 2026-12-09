@@ -187,7 +187,9 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
                 return;
             }
             afterReload=true;
-            invalidateTable();
+            mc.execute(() -> {
+                invalidateTable();
+            });
         });
 
     }
@@ -272,7 +274,9 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
                 history_obj.id = id;
                 history_obj.command = command;
                 history_obj.rowsAmount = rows_amount;
-                history.add(history_obj);
+                //mc.execute(() -> {
+                    history.add(history_obj);
+                //});
             }
         } catch (SQLException e) {
             System.out.println("Не удалось получить список обезьян");
@@ -281,44 +285,44 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
         //return monkeyList;
     }
 
-    public ArrayList<RowFromRecordClass> getHistoryRows(int id){
-        //String sql = "UPDATE jails SET spawn_key = ?, jail_name = ? WHERE id = ?";
-        ArrayList<RowFromRecordClass> list = new ArrayList<>();
-        String sql = "SELECT * FROM rows WHERE history_id = ?";
-        try (PreparedStatement pstmt = connection.prepareStatement(sql)){
-            pstmt.setInt(1, id);
-
-            ResultSet rs = pstmt.executeQuery();;
-
-            while(rs.next()) {
-                RowFromRecordClass row = new RowFromRecordClass();
-               // row.amount = rs.getInt("amount");
-                row.type =MessagesTypes.valueOf(rs.getString("type"));
-                row.message = rs.getString("message");
-                row.username =  rs.getString("username");
-                row.time = rs.getLong("time");
-                row.block = rs.getString("block");
-                row.item =  rs.getString("item");
-                row.entity = rs.getString("entity");
-                row.newUsername =  rs.getString("new_username");
-                row.text =  rs.getString("text");
-                row.clicked = rs.getString("clicked");
-                row.amount =  rs.getInt("amount");
-                row.x = rs.getInt("x");
-                row.y = rs.getInt("y");
-                row.z =  rs.getInt("z");
-                row.world = rs.getString("world");
-                row.pageNow = rs.getInt("page_now");
-                row.pageMax =  rs.getInt("page_now");
-                list.add(row);
-                //getLogger().info("id: "+jailId);
-            }
-        } catch (SQLException e) {
-            System.out.println("Не удалось получить записи");
-            return null;
-        }
-        return list;
-    }
+//    public ArrayList<RowFromRecordClass> getHistoryRows(int id){
+//        //String sql = "UPDATE jails SET spawn_key = ?, jail_name = ? WHERE id = ?";
+//        ArrayList<RowFromRecordClass> list = new ArrayList<>();
+//        String sql = "SELECT * FROM rows WHERE history_id = ?";
+//        try (PreparedStatement pstmt = connection.prepareStatement(sql)){
+//            pstmt.setInt(1, id);
+//
+//            ResultSet rs = pstmt.executeQuery();;
+//
+//            while(rs.next()) {
+//                RowFromRecordClass row = new RowFromRecordClass();
+//               // row.amount = rs.getInt("amount");
+//                row.type =MessagesTypes.valueOf(rs.getString("type"));
+//                row.message = rs.getString("message");
+//                row.username =  rs.getString("username");
+//                row.time = rs.getLong("time");
+//                row.block = rs.getString("block");
+//                row.item =  rs.getString("item");
+//                row.entity = rs.getString("entity");
+//                row.newUsername =  rs.getString("new_username");
+//                row.text =  rs.getString("text");
+//                row.clicked = rs.getString("clicked");
+//                row.amount =  rs.getInt("amount");
+//                row.x = rs.getInt("x");
+//                row.y = rs.getInt("y");
+//                row.z =  rs.getInt("z");
+//                row.world = rs.getString("world");
+//                row.pageNow = rs.getInt("page_now");
+//                row.pageMax =  rs.getInt("page_now");
+//                list.add(row);
+//                //getLogger().info("id: "+jailId);
+//            }
+//        } catch (SQLException e) {
+//            System.out.println("Не удалось получить записи");
+//            return null;
+//        }
+//        return list;
+//    }
 
 
 }

@@ -427,26 +427,10 @@ public class CirclePlayerCommand extends Module {
 
 
 
-
-
-
-
-
-
-
     public CompoundTag toTag() {
         CompoundTag tag = super.toTag();
 
         ListTag list = new ListTag();
-//        for (CirclePlayerBlock command : commands) {
-//            CompoundTag mTag = new CompoundTag();
-//            mTag.putString("type", command.sendTypeSetting.get().name());
-//            mTag.putString("command", command.commandSetting.get());
-//            mTag.putBoolean("enabled",command.enabled);
-//
-//
-//            list.add(mTag);
-//        }
 
         for (CirclePlayerClass send : sends) {
             CompoundTag mTag = new CompoundTag();
@@ -461,24 +445,8 @@ public class CirclePlayerCommand extends Module {
         return tag;
     }
     public static List<CirclePlayerClass> readCommandsFromTag(CompoundTag tag, CirclePlayerBlockFactory factory) {
-    //public static List<CirclePlayerBlock> readCommandsFromTag(CompoundTag tag, CirclePlayerBlockFactory factory) {
-        //List<CirclePlayerBlock> commandList = new ArrayList<>();
         List<CirclePlayerClass> commandList = new ArrayList<>();
         ListTag list = tag.getListOrEmpty("commands");
-
-//        for (Tag tagII : list) {
-//            CompoundTag tagI = (CompoundTag) tagII;
-//            String type = tagI.getStringOr("type", "");
-//            CirclePlayerBlock command = factory.createInstruction(type);
-//
-//
-//            if (command != null) {
-//                CompoundTag commandTag = (CompoundTag) tagI.get("command");
-//                if (commandTag != null) command.fromTag(commandTag);
-//                command.enabled = tagI.getBooleanOr("enabled", false);
-//                commandList.add(command);
-//            }
-//        }
 
         for (Tag tagII : list) {
             CompoundTag tagI = (CompoundTag) tagII;

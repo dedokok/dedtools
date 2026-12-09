@@ -25,6 +25,8 @@ import java.util.HashSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static com.dedokok.DedTools.mc;
+
 public class CoreProtectTweaks extends Module {
     public CoreProtectTweaks() {
         super(Categories.Feature, "AuxCoreProtectTweaks", "Tweaks for aux/coreprotect",null);
@@ -214,6 +216,14 @@ public class CoreProtectTweaks extends Module {
         if(waitResults){
             ticks_client++;
         }
+        if(connection==null) {
+            CoreProtectTweaks.checkDataBase();
+            return;
+        }
+        if(maxId==-1 && !checkedMaxId){
+            getMaxId();
+            checkedMaxId = true;
+        }
     }
 
     static boolean checkedMaxId = false;
@@ -225,17 +235,6 @@ public class CoreProtectTweaks extends Module {
             ticksAfterTp=0;
         }
 
-
-        if(connection==null) {
-            CoreProtectTweaks.checkDataBase();
-            return;
-        }
-
-
-        if(maxId==-1 && !checkedMaxId){
-            getMaxId();
-            checkedMaxId = true;
-        }
         ticksAfterLastMessage++;
     }
 
@@ -303,8 +302,14 @@ public class CoreProtectTweaks extends Module {
 
         if(history_now.rowsAmount==0)return;
         if(!isEdit)maxId++;
-        history_now.id=new Integer(maxId);
-        insertHistory(history_now);
+        if(history_now.rowsAmount>0) {
+            history_now.id = new Integer(maxId);
+            insertHistory(history_now);
+        }
+        else {
+            rows.clear();
+        }
+
 
 
         //history.clear();
@@ -323,9 +328,12 @@ public class CoreProtectTweaks extends Module {
                 history_now.command=packet.command();
                 //waitResults = true;
             }
-            else if(isFind("^co l \\d",packet.command()) ||
-                isFind("^ap l \\d",packet.command()) ||
-                    isFind("^auxprotect l \\d",packet.command())
+            else if((isFind("^co l \\d",packet.command()) ||
+                    isFind("^ap l \\d",packet.command()) ||
+                    isFind("^auxprotect l \\d",packet.command()))
+                    && !packet.command().contains("#count")
+                    && !packet.command().contains("#summary")
+                    && !packet.command().contains("#preview")
             ){
                 //waitResults=true;
                 isEdit=true;
@@ -526,7 +534,9 @@ public class CoreProtectTweaks extends Module {
             catch (SQLException e) {
                 System.out.println("Не удалось вставить запись: " + e.getMessage());
             }
-            rows.clear();
+            mc.execute(() -> {
+                rows.clear();
+            });
         });
 
         return;
@@ -542,7 +552,6 @@ public class CoreProtectTweaks extends Module {
                 ESPBlock block = new ESPBlock(row.x,row.y,row.z);
                 espBlocks.add(block);
                 block.update();
-
             }
         }
     }

@@ -25,6 +25,7 @@ public class Tabs {
         add(new ConfigTab());
         add(new GuiTab());
         add(new HudTab());
+        add(new CoreAuxProtectTab());
         //add(new ProfilesTab());
         //add(new OreVeinsTab());
     }
