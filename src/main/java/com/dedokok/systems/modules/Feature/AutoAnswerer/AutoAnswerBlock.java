@@ -1,4 +1,4 @@
-package com.dedokok.systems.modules.Feature.AutoReveiver;
+package com.dedokok.systems.modules.Feature.AutoAnswerer;
 
 import com.dedokok.gui.WidgetScreen;
 import com.dedokok.settings.*;
@@ -15,14 +15,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.dedokok.DedTools.mc;
-import static com.dedokok.systems.modules.Feature.AutoReceiver.messagesToSend;
+import static com.dedokok.systems.modules.Feature.AutoAnswer.messagesToSend;
 
-public class AutoReceiveBlock implements ISerializable<AutoReceiveBlock> {
+public class AutoAnswerBlock implements ISerializable<AutoAnswerBlock> {
     public final Settings settings = new Settings();
     public static final String type = "AutoReceive";
     public WidgetScreen screen = null;
 
-    public AutoReceiveBlock() {}
+    public AutoAnswerBlock() {}
 
 
     protected final SettingGroup sgGeneral = settings.createGroup("Messages");
@@ -161,7 +161,7 @@ public class AutoReceiveBlock implements ISerializable<AutoReceiveBlock> {
     }
 
     @Override
-    public AutoReceiveBlock fromTag(CompoundTag tag) {
+    public AutoAnswerBlock fromTag(CompoundTag tag) {
         CompoundTag settingsTag = (CompoundTag) tag.get("settings");
         if (settingsTag != null) settings.fromTag(settingsTag);
 
@@ -172,8 +172,8 @@ public class AutoReceiveBlock implements ISerializable<AutoReceiveBlock> {
         return type;
     }
 
-    public AutoReceiveBlock copy() {
-        return new AutoReceiveBlock().fromTag(toTag());
+    public AutoAnswerBlock copy() {
+        return new AutoAnswerBlock().fromTag(toTag());
     }
 
 
@@ -214,12 +214,6 @@ public class AutoReceiveBlock implements ISerializable<AutoReceiveBlock> {
 
         MessageToSend newMessage = new MessageToSend(timeGet,formattedString,timeWait,sendTypeSetting.get());
         messagesToSend.add(newMessage);
-        //}
-//        else {
-//            MessageToSend newMessage = new MessageToSend(timeGet,formattedString,timeWait);
-//            messagesToSend.add(newMessage);
-//            sendMessage(formattedString);
-//        }
     }
 
 

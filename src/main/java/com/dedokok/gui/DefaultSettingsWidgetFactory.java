@@ -64,7 +64,7 @@ public class DefaultSettingsWidgetFactory extends SettingsWidgetFactory {
         factories.put(EntityTypeListSetting.class, (table, setting) -> entityTypeListW(table, (EntityTypeListSetting) setting));
         factories.put(EntityTypeLimitsSetting.class, (table, setting) -> entityTypeLimitsW(table, (EntityTypeLimitsSetting) setting));
 
-        factories.put(TestSetting.class, (table, setting) -> testSettingScreenW(table, (TestSetting) setting));
+        //factories.put(TestSetting.class, (table, setting) -> testSettingScreenW(table, (TestSetting) setting));
         factories.put(EnchantmentListSetting.class, (table, setting) -> enchantmentListW(table, (EnchantmentListSetting) setting));
         factories.put(ModuleListSetting.class, (table, setting) -> moduleListW(table, (ModuleListSetting) setting));
         factories.put(PacketListSetting.class, (table, setting) -> packetListW(table, (PacketListSetting) setting));
@@ -376,9 +376,7 @@ public class DefaultSettingsWidgetFactory extends SettingsWidgetFactory {
         selectW3(table, setting, () -> mc.gui.setScreen(new EntityTypeLimitsSettingScreen(theme, setting)));
     }
 
-    private void testSettingScreenW(WTable table, TestSetting setting) {
-        selectW(table, setting, () -> mc.gui.setScreen(new TestSettingScreen(theme, setting)));
-    }
+
 
     private void enchantmentListW(WTable table, EnchantmentListSetting setting) {
         selectW(table, setting, () -> mc.gui.setScreen(new EnchantmentListSettingScreen(theme, setting)));

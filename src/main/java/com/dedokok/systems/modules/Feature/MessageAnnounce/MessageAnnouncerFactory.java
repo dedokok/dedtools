@@ -2,7 +2,6 @@ package com.dedokok.systems.modules.Feature.MessageAnnounce;
 
 
 import com.dedokok.gui.WidgetScreen;
-import com.dedokok.systems.modules.Feature.AutoReveiver.AutoReceiveBlock;
 
 import java.util.HashMap;
 import java.util.Map;

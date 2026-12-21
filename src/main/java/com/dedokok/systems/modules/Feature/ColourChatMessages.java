@@ -20,6 +20,9 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
+//i removed it from modules because idk how to make it work without remove other components in messgae
+//maybe in future ill add it
 public class ColourChatMessages extends Module {
     private static boolean isActive = false;
     public ColourChatMessages() {

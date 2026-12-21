@@ -60,55 +60,6 @@ public class PlayersNoteBook extends Module {
         return null;
     }
 
-    public boolean needChange = false;
-
-
-//    @EventHandler
-//    public void onInitWidget(InitWidgetEvent event){
-//
-//        if(event.widget.getTheme().)
-//
-//        HashSet<PlayerNote>toDelete = new HashSet<>();
-//        for(PlayerNote playerNote : playerNotesSetting.get()){
-//            if(playerNote.fromTracker){
-//                if(!Modules.get().get(PlayerTracker.class).playerListSetting.get().contains(playerNote)){
-//                    toDelete.add(playerNote);
-//                }
-//            }
-//        }
-//        List<PlayerNote> newPlayerNotes = playerNotesSetting.get();
-//        for(PlayerNote needDelete : toDelete){
-//            newPlayerNotes.remove(needDelete);
-//        }
-//        playerNotesSetting.set(newPlayerNotes);
-//    }
-
-//    @EventHandler
-//    public void onTick(TickEvent.Post event) {
-//
-//        if (mc != null && mc.gui.screen() == screen && !needChange) {
-//            HashSet<PlayerNote> toDelete = new HashSet<>();
-//            for (PlayerNote playerNote : playerNotesSetting.get()) {
-//                if (playerNote.fromTracker) {
-//                    if (!Modules.get().get(PlayerTracker.class).playerListSetting.get().contains(playerNote)) {
-//                        toDelete.add(playerNote);
-//                    }
-//                }
-//            }
-//            List<PlayerNote> newPlayerNotes = playerNotesSetting.get();
-//            for (PlayerNote needDelete : toDelete) {
-//                newPlayerNotes.remove(needDelete);
-//
-//            }
-//            playerNotesSetting.set(newPlayerNotes);
-//        }
-//        else{
-//            needChange = true;
-//        }
-//    }
-
-
-
 
 
     public PlayersNoteBook() {

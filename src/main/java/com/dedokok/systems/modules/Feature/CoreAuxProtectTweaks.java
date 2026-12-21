@@ -15,6 +15,7 @@ import com.dedokok.utils.classes.CoreProtect.HistoryRecordClass;
 import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
 import com.dedokok.utils.classes.CoreProtect.RowFromRecordClass;
 import com.dedokok.utils.render.color.Color;
+import com.dedokok.utils.render.color.SettingColor;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 
@@ -25,11 +26,9 @@ import java.util.HashSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static com.dedokok.DedTools.mc;
-
-public class CoreProtectTweaks extends Module {
-    public CoreProtectTweaks() {
-        super(Categories.Feature, "AuxCoreProtectTweaks", "Tweaks for aux/coreprotect",null);
+public class CoreAuxProtectTweaks extends Module {
+    public CoreAuxProtectTweaks() {
+        super(Categories.Feature, "CoreAuxProtectTweaks", "Tweaks for aux/coreprotect",null);
         runInMainMenu=true;
     }
     ArrayList<RowFromRecordClass>rows = new ArrayList<>();
@@ -41,7 +40,7 @@ public class CoreProtectTweaks extends Module {
     public static int maxId = -1;
     public boolean isEdit = false;
     public static int ticksAfterTp = 0;
-    public boolean canClearInspector = false;
+    //public boolean canClearInspector = false;
    // public static HistoryRecordClass renderHistory = null;
 
 
@@ -98,17 +97,13 @@ public class CoreProtectTweaks extends Module {
             .name("open-history")
             .build()
     );
-
-    public final Setting<Languages> timeZoneSetting = sgGeneral.add(new EnumSetting.Builder<Languages>()
-            .name("language")
-            .description("Language of coreprotect")
-            .defaultValue(Languages.ENG)
+    private final Setting<SettingColor>espColorSetting = sgGeneral.add(new ColorSetting.Builder()
+            .name("esp-color")
+            .description("BlockESP and tracers color")
+            .defaultValue(Color.WHITE)
+            .visible(enableESPSetting::get)
             .build()
     );
-    public enum Languages {
-        ENG,
-        RU
-    }
 
 
 
@@ -127,19 +122,10 @@ public class CoreProtectTweaks extends Module {
         RowFromRecordClass newRow = new RowFromRecordClass(event);
         newRow.message = newRow.message.replaceAll("§.","");
         rows.add(newRow);
-        System.out.println(rows.size() +" " +countrows + " "+ countcheckedrows);
-//        history.add(history_now);
-       // rows.add(new RowFromRecordClass(event));
     }
-    int counted_messages_count = 0;
 
     @EventHandler
     public void onAPRowMessage(AuxProtectEvent.Row event){
-
-        if(waitResults && event.type==MessagesTypes.rowAPPos){
-            counted_messages_count++;
-            System.out.println("Зарегал "+counted_messages_count+". tick = "+count_ticks);
-        }
 
         countrows++;
         if(!waitResults) return;
@@ -187,12 +173,12 @@ public class CoreProtectTweaks extends Module {
         rows.getLast().world = event.world;
     }
 
-    @EventHandler
-    public void onPagesMessage(CoreProtectEvent.SystemPages event){
-        if(!waitResults)return;
-        //waitResults = false;
-        //stop();
-    }
+//    @EventHandler
+//    public void onPagesMessage(CoreProtectEvent.SystemPages event){
+//        if(!waitResults)return;
+//        //waitResults = false;
+//        //stop();
+//    }
 
     @EventHandler
     public void onInspector(CoreProtectEvent.SystemInspector event){
@@ -217,7 +203,7 @@ public class CoreProtectTweaks extends Module {
             ticks_client++;
         }
         if(connection==null) {
-            CoreProtectTweaks.checkDataBase();
+            CoreAuxProtectTweaks.checkDataBase();
             return;
         }
         if(maxId==-1 && !checkedMaxId){
@@ -276,7 +262,7 @@ public class CoreProtectTweaks extends Module {
                     maxId = rs.getInt("id");
                 }
             } catch (SQLException e) {
-                System.out.println("Не удалось получить записи");
+                DedTools.LOG.warn("Cannot get rows from database");
             }
         });
     }
@@ -293,7 +279,7 @@ public class CoreProtectTweaks extends Module {
                     insertRow(history_id,rs.getInt("id")+1);
                 }
             } catch (SQLException e) {
-                System.out.println("Не удалось получить записи");
+                DedTools.LOG.warn("Cannot get rows from database");
             }
         });
     }
@@ -326,6 +312,7 @@ public class CoreProtectTweaks extends Module {
                 ticksAfterLastMessage = 0;
                 history_now = new HistoryRecordClass();
                 history_now.command=packet.command();
+                isEdit = false;
                 //waitResults = true;
             }
             else if((isFind("^co l \\d",packet.command()) ||
@@ -371,7 +358,7 @@ public class CoreProtectTweaks extends Module {
 
     public String removeRows(String value){
         try {
-            String regex = "rows:\\d+";
+            String regex = "rows:( +|)\\d+";
             Pattern pattern = Pattern.compile(regex);
             Matcher matcher = pattern.matcher(value);
             if(matcher.find()){
@@ -424,12 +411,12 @@ public class CoreProtectTweaks extends Module {
                         "rows_amount INTEGER)";
                 connection.prepareStatement(sql).executeUpdate();
             } catch (SQLException e) {
-                System.out.println("Не удалось создать таблицы: " + e.getMessage());
+                DedTools.LOG.warn("Cannot create tables: " + e.getMessage());
             }
         });
     }
 
-    //подключение к бд обезьян
+
     public static void connectDB() {
 //        if(connection==null){
 //            System.out.println("connection is null");
@@ -441,7 +428,7 @@ public class CoreProtectTweaks extends Module {
             connection = DriverManager.getConnection(url);
             connection.setAutoCommit(false);
         } catch (SQLException e) {
-            System.out.println("Не удалось подключиться к БД");
+            DedTools.LOG.warn("Cannot connect to database");
         }
     }
     public static void checkDataBase() {
@@ -449,9 +436,9 @@ public class CoreProtectTweaks extends Module {
         File dbFile = new File(DedTools.FOLDER, "coreprotect_log.db");
         if (dbFile.exists()) {
             connectDB();
-            System.out.println("База данных найдена");
+            DedTools.LOG.info("Found database");
         } else {
-            System.out.println("Файл базы данных не найден, будет создан новый");
+            DedTools.LOG.warn("There will be created new database file");
             createDB();
         }
     }
@@ -460,18 +447,20 @@ public class CoreProtectTweaks extends Module {
     public synchronized void insertHistory(HistoryRecordClass history_now) {
         isPastedHistoryInDB=false;
         if(connection==null){
-            System.out.println("connection is null");
+            DedTools.LOG.warn("Connection is null");
             return;
         }
+
         Thread.startVirtualThread(() -> {
+            final boolean isEditCopy = isEdit;
             String sql = "INSERT OR REPLACE INTO history(id, command, rows_amount) VALUES (?, ?,?)";
             try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setInt(1, history_now.id);
                 ps.setString(2, history_now.command);
                 ps.setInt(3, history_now.rowsAmount);
                 ps.executeUpdate();
-                if(isEdit){
-                    isEdit=false;
+                if(isEditCopy){
+                    //isEdit=false;
                     getMaxRowId(history_now.id);
                 }
                 else{
@@ -479,7 +468,7 @@ public class CoreProtectTweaks extends Module {
                 }
                 isPastedHistoryInDB=true;
             } catch (SQLException e) {
-                System.out.println("Не удалось вставить историю");
+                DedTools.LOG.warn("Cannot insert history \n{}", e.getMessage());
             }
         });
     }
@@ -490,7 +479,7 @@ public class CoreProtectTweaks extends Module {
     public void insertRow(int history_id, int maxRowId) {
         isPastedRowsInDB=false;
         if(connection==null){
-            System.out.println("connection is null");
+            DedTools.LOG.warn("Connection is null");
             return;
         }
         Thread.startVirtualThread(() -> {
@@ -532,7 +521,7 @@ public class CoreProtectTweaks extends Module {
                 isPastedRowsInDB = true;
             }
             catch (SQLException e) {
-                System.out.println("Не удалось вставить запись: " + e.getMessage());
+                DedTools.LOG.warn("Cannot insert row: \n{}", e.getMessage());
             }
             mc.execute(() -> {
                 rows.clear();
@@ -566,7 +555,7 @@ public class CoreProtectTweaks extends Module {
         HashSet<ESPBlock> checkedBlocks = new HashSet<>();
         for(ESPBlock block : espBlocks){
             if(!checkedBlocks.contains(block)) {
-                block.render(event, Color.WHITE);
+                block.render(event, espColorSetting.get());
                 checkedBlocks.add(block);
             }
             if(prevCoords!=null){
@@ -592,7 +581,7 @@ public class CoreProtectTweaks extends Module {
 
 
 
-        Color color = Color.WHITE;
+        Color color = espColorSetting.get();
         event.renderer.line(x_1, y_1, z_1, x_2, y_2, z_2, color);
 
     }
@@ -620,30 +609,7 @@ public class CoreProtectTweaks extends Module {
                             ticks_client=0;
                         }
                     }
-                    //mc.player.sendSystemMessage(Component.literal("пакет тика"));
-
                 }
-            //}
-//            else if (event.packet instanceof ClientboundSystemChatPacket chat) {
-////                if(CoreProtectOnMessage.checkMessage(MessagesTypes.systemResults,chat.content().getString())){
-////
-////                    if(!waitResults){
-////                        count_ticks=0;
-////                        System.out.println("start getting");
-////                        //ticksAfterLastMessage = 0;
-////                        //history_now = new HistoryRecordClass();
-////                        //history_now.command=packet.command();
-////                        waitResults = true;
-////                        //stop();
-////                    }
-////
-////                }
-////                System.out.println("пакет чата "+rows.size());
-//                //if (mc != null && mc.player != null) {
-//                    //mc.player.sendSystemMessage(Component.literal("пакет чата "+ chat.content().getString()));
-//                    //System.out.println("пакет чата "+ chat.content().getString());
-//                //}
-//            }
         });
     }
 

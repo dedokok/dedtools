@@ -2,12 +2,14 @@ package com.dedokok.events.AuxProtect;
 
 import com.dedokok.DedTools;
 import com.dedokok.events.Cancellable;
-import com.dedokok.systems.modules.Feature.CoreProtectTweaks;
+import com.dedokok.utils.classes.CoreProtect.LangClass;
+import com.dedokok.utils.classes.CoreProtect.LangRowClass;
 import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
+import com.dedokok.utils.classes.CoreProtect.PluginType;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import com.dedokok.utils.classes.CoreProtect.CoreAuxLangs;
 
-import java.lang.System;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -83,39 +85,35 @@ public class AuxProtectOnMessage {
 
     ));
 
-    //public static String cordsPattern = "\\(x(\\d+)\\/y(\\d+)\\/z(\\d+)\\/(.+)\\)";
 
-    static HashMap<com.dedokok.utils.classes.CoreProtect.MessagesTypes,String>messagesTypes = new HashMap<>();
+    static LangClass messagesTypes = null;
 
-    //int all_messages_count = 0;
-   // int counted_messages_count = 0;
     private static boolean cancelled;
 
+
+
+
     public boolean onMessage(Component message, boolean overlay){
-        //if(!CoreProtectTweaks.waitResults)return true;
-        //CoreProtectTweaks.Languages lang = Modules.get().get(CoreProtectTweaks.class).timeZoneSetting.get();
-        messagesTypes = messagesTypesENG;
+
+        messagesTypes = CoreAuxLangs.get().chooseLang(PluginType.AuxProtect);
+
         cancelled = false;
 
         String message_text = message.getString().replaceAll("§.","");//removeColors(message.getString());
 
 
 
-        for(com.dedokok.utils.classes.CoreProtect.MessagesTypes type : messagesTypes.keySet()){
+        for(LangRowClass langRow : messagesTypes.rows){
 
-            if(checkMessage(type,message_text) && type!=MessagesTypes.systemAPCordsJust && type!=MessagesTypes.systemAPCordsPitchYaw){
-                getValues(type,message, messagesTypes.get(type));
-//                if(type==MessagesTypes.rowAPPos){
-//                    all_messages_count++;
-//                    System.out.println("Всего сообщений позиций получил: "+all_messages_count);
-//                }
+            if(checkMessage(langRow,message_text) && langRow.type!=MessagesTypes.systemAPCordsJust && langRow.type!=MessagesTypes.systemAPCordsPitchYaw){
+                getValues(langRow,message);
 
 
                 //аукс просто кривой, поэтому там в одном сообщении и координаты, и сама записб,
-                // поэтому вот так вот проверяю
-                String cordsRegex = checkAuxCoordsMessage(message_text);
+                // поэтому вот так вот проверяю наличие координат
+                LangRowClass cordsRegex = checkAuxCoordsMessage(message_text);
                 if(cordsRegex!=null){
-                    getValues(MessagesTypes.systemCords,message,cordsRegex);
+                    getValues(cordsRegex,message);
                 }
                 break;
             }
@@ -125,31 +123,15 @@ public class AuxProtectOnMessage {
     }
 
 
-//    public AuxProtectClickTeleport.Coords getAuxCoords(String message, String regex){
-//        //String regex = "\\n*\\(x(.+)\\/y(.+)\\/z(.+)\\/(.+)\\) ";
-//
-//        Pattern pattern = Pattern.compile(regex);
-//        Matcher matcher = pattern.matcher(message);
-//
-//        if(matcher.find()) {
-////            String group1 = matcher.group(2);
-////            String group2 = matcher.group(3);
-////            String group3 = matcher.group(4);
-////            String group4 = matcher.group(5);
-//
-//            int x = Integer.parseInt(matcher.group(2));
-//            int y = Integer.parseInt(matcher.group(3));
-//            int z = Integer.parseInt(matcher.group(4));
-//            String world = matcher.group(5);
-//            AuxProtectClickTeleport.Coords coords = new AuxProtectClickTeleport.Coords(x, y, z, world);
-//
-//            return coords;
-//        }
-//        return null;
-//    }
-    public static void getValues(com.dedokok.utils.classes.CoreProtect.MessagesTypes type, Component message, String regex) {
+
+static boolean checkForEmptyClickEvent(Component message){
+        ClickEvent clickEvent = message.getSiblings().get(0).getStyle().getClickEvent();
+        return clickEvent==null;
+    }
+
+    public static void getValues(LangRowClass langRow, Component message) {
         String message_text = message.getString().replaceAll("§.", "");//removeColors(message.getString());
-        switch (type) {
+        switch (langRow.type) {
             case rowAPElytraStart:
             case rowAPElytraStop:
             case rowAPInventoryJoin:
@@ -163,9 +145,10 @@ public class AuxProtectOnMessage {
             case rowAPRespawn:
             case rowAPTotem:
             case rowAPPos: {
+                if(checkForEmptyClickEvent(message))return;
                 long time = getTimeFromRow(message);
-                String username = getGroup(type, message_text, 1, regex);
-                getEvent(type, message, username, time, null, null, null, null,null, null);
+                String username = getGroup(langRow, message_text, 1);
+                getEvent(langRow.type, message, username, time, null, null, null, null,null, null);
                 break;
             }
             case systemAPCordsPitchYaw:
@@ -174,26 +157,26 @@ public class AuxProtectOnMessage {
                 Integer x = null,y=null,z=null,pitch = 0,yaw = 0;
                 String world = null;
                 try{
-                    x = Integer.parseInt(getGroup(type,message_text,1,regex));
-                    y = Integer.parseInt(getGroup(type,message_text,2,regex));
-                    z = Integer.parseInt(getGroup(type,message_text,3,regex));
-                    world =  getGroup(type,message_text,4,regex);
-                    if(type==MessagesTypes.systemAPCordsPitchYaw){
-                        pitch = Integer.parseInt(getGroup(type,message_text,5,regex));
-                        yaw =  Integer.parseInt(getGroup(type,message_text,6,regex));
+                    x = Integer.parseInt(getGroup(langRow,message_text,1));
+                    y = Integer.parseInt(getGroup(langRow,message_text,2));
+                    z = Integer.parseInt(getGroup(langRow,message_text,3));
+                    world =  getGroup(langRow,message_text,4);
+                    if(langRow.type==MessagesTypes.systemAPCordsPitchYaw){
+                        pitch = Integer.parseInt(getGroup(langRow,message_text,5));
+                        yaw =  Integer.parseInt(getGroup(langRow,message_text,6));
                     }
                 }
                 catch (NumberFormatException _){}
                 if(x==null || y==null || z==null || world == null){
                     return;
                 }
-                post(AuxProtectEvent.System.get(type,message,x,y,z,world,pitch,yaw,null,null));
-                post(SystemCords.get(type,message,x,y,z,world,pitch,yaw));
+                post(AuxProtectEvent.System.get(langRow.type,message,x,y,z,world,pitch,yaw,null,null));
+                post(SystemCords.get(langRow.type,message,x,y,z,world,pitch,yaw));
                 break;
             }
             case systemAPResults:
             case systemAPSearching:{
-                getEvent(type,message,null,null, null, null, null, null,null, null);
+                getEvent(langRow.type,message,null,null, null, null, null, null,null, null);
                 break;
             }
             case rowAPEntityBreak:
@@ -204,29 +187,31 @@ public class AuxProtectOnMessage {
             case rowAPLaunchJust:
             case rowAPRaidSpawn:
             case rowAPExplode:
+            case rowAPMountPlus:
+            case rowAPMountMinus:
             case rowAPTame:{
                 long time = getTimeFromRow(message);
-                String username = getGroup(type,message_text,1,regex);
-                String target_entity = getGroup(type,message_text,2,regex);
-                getEvent(type, message, username, time, target_entity, null, null, null,null, null);
+                String username = getGroup(langRow,message_text,1);
+                String target_entity = getGroup(langRow,message_text,2);
+                getEvent(langRow.type, message, username, time, target_entity, null, null, null,null, null);
                 break;
             }
             case rowAPBucketPlace:
             case rowAPBucketBreak:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String fish = getGroup(type,message_text,2,regex);
-                Integer count = Integer.parseInt(getGroup(type,message_text,3,regex));
-                getEvent(type,message,username,time,fish,null,count,null,null, null);
+                String username =  getGroup(langRow,message_text,1);
+                String fish = getGroup(langRow,message_text,2);
+                Integer count = Integer.parseInt(getGroup(langRow,message_text,3));
+                getEvent(langRow.type,message,username,time,fish,null,count,null,null, null);
                 break;
             }
             case rowAPInvPlus:
             case rowAPInvMinus:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String inventory = getGroup(type,message_text,2,regex);
-                Integer count = Integer.parseInt(getGroup(type,message_text,3,regex));
-                getEvent(type,message,username,time,null,null,count,null, inventory, null);
+                String username =  getGroup(langRow,message_text,1);
+                String inventory = getGroup(langRow,message_text,2);
+                Integer count = Integer.parseInt(getGroup(langRow,message_text,3));
+                getEvent(langRow.type,message,username,time,null,null,count,null, inventory, null);
                 break;
             }
             case rowAPCraft:
@@ -237,10 +222,10 @@ public class AuxProtectOnMessage {
             case rowAPBreakItem_Count:
             case rowAPEnchantCount:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String item = getGroup(type,message_text,2,regex);
-                Integer count = Integer.parseInt(getGroup(type,message_text,3,regex));
-                getEvent(type,message,username,time,null,item,count,null, null, null);
+                String username =  getGroup(langRow,message_text,1);
+                String item = getGroup(langRow,message_text,2);
+                Integer count = Integer.parseInt(getGroup(langRow,message_text,3));
+                getEvent(langRow.type,message,username,time,null,item,count,null, null, null);
                 break;
             }
             case rowAPChat:
@@ -251,63 +236,63 @@ public class AuxProtectOnMessage {
             case rowAPPluginLoadPlus:
             case rowAPPluginloadMinus:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String text = getGroup(type,message_text,2,regex);
-                getEvent(type,message,username,time,null,null,null,text, null, null);
+                String username =  getGroup(langRow,message_text,1);
+                String text = getGroup(langRow,message_text,2);
+                getEvent(langRow.type,message,username,time,null,null,null,text, null, null);
                 break;
             }
             case rowAPAnvil:
             case rowAPConsume:
             case rowAPGrab:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String item = getGroup(type,message_text,2,regex);
-                getEvent(type,message,username,time,null,item,null,null, null, null);
+                String username =  getGroup(langRow,message_text,1);
+                String item = getGroup(langRow,message_text,2);
+                getEvent(langRow.type,message,username,time,null,item,null,null, null, null);
                 break;
             }
             case rowAPBreakItem_CountDamage:
             case rowAPEnchantCountDamage:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String item = getGroup(type,message_text,2,regex);
-                Integer count = Integer.parseInt(getGroup(type,message_text,3,regex));
-                Integer damage = Integer.parseInt(getGroup(type,message_text,4,regex));
-                getEvent(type,message,username,time,null,item,count,null,null,damage);
+                String username =  getGroup(langRow,message_text,1);
+                String item = getGroup(langRow,message_text,2);
+                Integer count = Integer.parseInt(getGroup(langRow,message_text,3));
+                Double damage = Double.parseDouble(getGroup(langRow,message_text,4));
+                getEvent(langRow.type,message,username,time,null,item,count,null,null,damage);
                 break;
             }
             case rowAPHurt:
             case rowAPKill_WeaponHP:
             case rowAPKill_WeaponHPView:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String target_entity =  getGroup(type,message_text,2,regex);
-                String reason = getGroup(type,message_text,3,regex);
-                Integer damage =  Integer.parseInt(getGroup(type,message_text,4,regex));
-                getEvent(type,message,username,time,target_entity,null,null,reason,null,damage);
+                String username =  getGroup(langRow,message_text,1);
+                String target_entity =  getGroup(langRow,message_text,2);
+                String reason = getGroup(langRow,message_text,3);
+                Double damage =  Double.parseDouble(getGroup(langRow,message_text,4));
+                getEvent(langRow.type,message,username,time,target_entity,null,null,reason,null,damage);
                 break;
             }
             case rowAPKill_HP:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String target_entity =  getGroup(type,message_text,2,regex);
-                Integer damage =  Integer.parseInt(getGroup(type,message_text,4,regex));
-                getEvent(type,message,username,time,target_entity,null,null,null,null,damage);
+                String username =  getGroup(langRow,message_text,1);
+                String target_entity =  getGroup(langRow,message_text,2);
+                Double damage =  Double.parseDouble(getGroup(langRow,message_text,4));
+                getEvent(langRow.type,message,username,time,target_entity,null,null,null,null,damage);
                 break;
             }
             case rowAPNametag:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String target_entity =  getGroup(type,message_text,2,regex);
-                String text = getGroup(type,message_text,3,regex);
-                getEvent(type,message,username,time,target_entity,null,null,text,null,null);
+                String username =  getGroup(langRow,message_text,1);
+                String target_entity =  getGroup(langRow,message_text,2);
+                String text = getGroup(langRow,message_text,3);
+                getEvent(langRow.type,message,username,time,target_entity,null,null,text,null,null);
                 break;
             }
             case rowAPSmith:{
                 long time = getTimeFromRow(message);
-                String username =  getGroup(type,message_text,1,regex);
-                String level = getGroup(type,message_text,2,regex);
-                String item =  getGroup(type,message_text,3,regex);
-                getEvent(type,message,username,time,null,item,null,level,null,null);
+                String username =  getGroup(langRow,message_text,1);
+                String level = getGroup(langRow,message_text,2);
+                String item =  getGroup(langRow,message_text,3);
+                getEvent(langRow.type,message,username,time,null,item,null,level,null,null);
                 break;
             }
 
@@ -322,14 +307,8 @@ public class AuxProtectOnMessage {
         DedTools.EVENT_BUS.post(event);
         if (event.isCancelled()) cancelled = true;
     }
-    public static void getEvent(com.dedokok.utils.classes.CoreProtect.MessagesTypes type, Component message, String username, Long time, String entity, String item, Integer count, String text, String inventory, Integer damage) {
+    public static void getEvent(com.dedokok.utils.classes.CoreProtect.MessagesTypes type, Component message, String username, Long time, String entity, String item, Integer count, String text, String inventory, Double damage) {
 
-//        if(type.name().contains("system")){
-//
-//        }
-//        else if(type.name().contains("row")){
-//            post(Row.get(type, message, username, time,item,target_entity,text,amount,inventory,damage));
-//        }
 
         switch (type) {
             case rowAPBucketPlace: {
@@ -390,6 +369,14 @@ public class AuxProtectOnMessage {
             }
             case rowAPLeashMinus: {
                 post(RowLeashMinus.get(type, message, username, time,entity));
+                break;
+            }
+            case rowAPMountPlus: {
+                post(RowMountPlus.get(type,message,username,time,entity));
+                break;
+            }
+            case rowAPMountMinus: {
+                post(RowMountMinus.get(type,message,username,time,entity));
                 break;
             }
             case rowAPPluginLoadPlus: {
@@ -560,44 +547,16 @@ public class AuxProtectOnMessage {
         }
     }
     public static long getTimeFromRow(Component message){
-//        ClickEvent clickEvent = message.getSiblings().get(0).getStyle().getClickEvent();
-//        ClickEvent.CopyToClipboard clickEventCopy = (ClickEvent.CopyToClipboard) clickEvent;
-//        String time = clickEventCopy.value();
         ClickEvent clickEvent = message.getSiblings().get(0).getStyle().getClickEvent();
         ClickEvent.CopyToClipboard clickEventCopy = (ClickEvent.CopyToClipboard) clickEvent;
         String time = clickEventCopy.value();
         long time_long =  Long.parseLong(time.substring(0, time.length() - 1));
 
-//        HoverEvent hoverEvent = message.getSiblings().get(0).getStyle().getHoverEvent();
-//        HoverEvent.ShowText hoverEventValue = (HoverEvent.ShowText) hoverEvent;
-//        long timestamp = convertStringToDate(hoverEventValue.value().getString());
         return time_long;
     }
 
-    public static long convertStringToDate(String string){
-
-        String regex = "^(\\d{4}(-\\d{2}){2} \\d{2}(:\\d{2}){2})";
-
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(string);
-        if(!matcher.find())return -1;
-
-        String date_string = matcher.group(1);
-
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        LocalDateTime localDateTime = LocalDateTime.parse(date_string, formatter);
-        ZoneId zoneid = ZoneId.of("Europe/Moscow");
-
-
-        long seconds = localDateTime.atZone(zoneid)
-                .toInstant()
-                .toEpochMilli();
-        return seconds/1000;
-    }
-
-    public static String getGroup(com.dedokok.utils.classes.CoreProtect.MessagesTypes type, String message, int group, String regex){
-        Pattern pattern = Pattern.compile(regex);
+    public static String getGroup(LangRowClass langRow, String message, int group){
+        Pattern pattern = Pattern.compile(langRow.value);
         Matcher matcher = pattern.matcher(message);
         if(matcher.find()){
             if(matcher.groupCount()>=group){
@@ -610,52 +569,52 @@ public class AuxProtectOnMessage {
         return "-";
     }
 
-    public static boolean checkMessage(com.dedokok.utils.classes.CoreProtect.MessagesTypes type, String message){
-        String regex = messagesTypes.get(type);
+    public static boolean checkMessage(LangRowClass langRow, String message){
+        String regex = langRow.value;
 
         if(regex==null){
             return false;
         }
         try {
-            //System.out.println(regex);
             Pattern pattern = Pattern.compile(regex);
             Matcher matcher = pattern.matcher(message);
             return matcher.find();
         }
         catch(Exception e){
-            System.out.println(e.getMessage());
+            DedTools.LOG.warn(e.getMessage());
             return false;
         }
     }
 
-//    public boolean checkCords(String message){
-//        String regex = cordsPattern;
-//
-//        try {
-//            //System.out.println(regex);
-//            Pattern pattern = Pattern.compile(regex);
-//            Matcher matcher = pattern.matcher(message);
-//            return matcher.find();
-//        }
-//        catch(Exception e){
-//            System.out.println(e.getMessage());
-//            return false;
-//        }
-//    }
+    LangRowClass getLangRowByType(MessagesTypes type){
+        for(LangRowClass langRow : messagesTypes.rows){
+            if(langRow.type.equals(type)){
+                return langRow;
+            }
+        }
+        return null;
+    }
 
-    public String checkAuxCoordsMessage(String message){
-        String regex = messagesTypes.get(MessagesTypes.systemAPCordsPitchYaw);
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(message);
-        if(matcher.find()){
-            return regex;
+    public LangRowClass checkAuxCoordsMessage(String message){
+        LangRowClass coordsLangRow = getLangRowByType(MessagesTypes.systemAPCordsPitchYaw);
+        String regex;
+        if(coordsLangRow!=null) {
+            regex = coordsLangRow.value;
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(message);
+            if (matcher.find()) {
+                return coordsLangRow;
+            }
         }
 
-        regex = messagesTypes.get(MessagesTypes.systemAPCordsJust);
-        pattern = Pattern.compile(regex);
-        matcher = pattern.matcher(message);
-        if(matcher.find()){
-            return regex;
+        coordsLangRow = getLangRowByType(MessagesTypes.systemAPCordsJust);
+        if(coordsLangRow!=null) {
+            regex = coordsLangRow.value;
+            Pattern pattern = Pattern.compile(regex);
+            Matcher matcher = pattern.matcher(message);
+            if (matcher.find()) {
+                return coordsLangRow;
+            }
         }
         return null;
     }

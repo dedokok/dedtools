@@ -18,7 +18,7 @@ public class AuxProtectEvent {
         public String text;
         public Integer amount;
         public String inventory;
-        public Integer damage;
+        public Double damage;
         public Integer x;
         public Integer y;
         public Integer z;
@@ -30,7 +30,7 @@ public class AuxProtectEvent {
 
         public static Message get(MessagesTypes type, Component message, String username, Long time,
                                   String item, String entity, String text, Integer amount,
-                                  String inventory, Integer damage, Integer x, Integer y, Integer z,
+                                  String inventory, Double damage, Integer x, Integer y, Integer z,
                                   String world, Integer pitch, Integer yaw,
                                   Integer pageNow, Integer pageMax) {
             INSTANCE.setCancelled(false);
@@ -69,7 +69,7 @@ public class AuxProtectEvent {
             private String text;
             private Integer amount;
             private String inventory;
-            private Integer damage;
+            private Double damage;
             private Integer x;
             private Integer y;
             private Integer z;
@@ -88,7 +88,7 @@ public class AuxProtectEvent {
             public Builder text(String v){ this.text = v; return this; }
             public Builder amount(Integer v){ this.amount = v; return this; }
             public Builder inventory(String v){ this.inventory = v; return this; }
-            public Builder damage(Integer v){ this.damage = v; return this; }
+            public Builder damage(Double v){ this.damage = v; return this; }
             public Builder x(Integer v){ this.x = v; return this; }
             public Builder y(Integer v){ this.y = v; return this; }
             public Builder z(Integer v){ this.z = v; return this; }
@@ -121,9 +121,9 @@ public class AuxProtectEvent {
         public String text;
         public Integer amount;
         public String inventory;
-        public Integer damage;
+        public Double damage;
 
-        public static Row get(MessagesTypes type, Component message, String username, Long time, String item, String entity, String text, Integer amount, String inventory, Integer damage) {
+        public static Row get(MessagesTypes type, Component message, String username, Long time, String item, String entity, String text, Integer amount, String inventory, Double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -158,7 +158,7 @@ public class AuxProtectEvent {
             private String text;
             private Integer amount;
             private String inventory;
-            private Integer damage;
+            private Double damage;
 
             public Builder type(MessagesTypes v){ this.type = v; return this; }
             public Builder message(Component v){ this.message = v; return this; }
@@ -169,7 +169,7 @@ public class AuxProtectEvent {
             public Builder text(String v){ this.text = v; return this; }
             public Builder amount(Integer v){ this.amount = v; return this; }
             public Builder inventory(String v){ this.inventory = v; return this; }
-            public Builder damage(Integer v){ this.damage = v; return this; }
+            public Builder damage(Double v){ this.damage = v; return this; }
 
             public Row build() {
                 return Row.get(
@@ -617,6 +617,67 @@ public class AuxProtectEvent {
         }
     }
 
+    public static class RowMount extends Cancellable {
+        protected static final RowMount INSTANCE = new RowMount();
+        public MessagesTypes type;
+        public Component message;
+        public String username;
+        public long time;
+        public String entity;
+        public static RowMount get(MessagesTypes type, Component message, String username, long time, String entity) {
+            INSTANCE.setCancelled(false);
+            INSTANCE.type = type;
+            INSTANCE.message = message;
+            INSTANCE.username = username;
+            INSTANCE.time = time;
+            INSTANCE.entity = entity;
+            DedTools.EVENT_BUS.post(Row.builder()
+                    .type(type).message(message).username(username).time(time)
+                    .entity(entity)
+                    .build()
+            );
+            return INSTANCE;
+        }
+    }
+
+    public static class RowMountPlus extends Cancellable {
+        protected static final RowMountPlus INSTANCE = new RowMountPlus();
+        public MessagesTypes type;
+        public Component message;
+        public String username;
+        public long time;
+        public String entity;
+        public static RowMountPlus get(MessagesTypes type, Component message, String username, long time, String entity) {
+            INSTANCE.setCancelled(false);
+            INSTANCE.type = type;
+            INSTANCE.message = message;
+            INSTANCE.username = username;
+            INSTANCE.time = time;
+            INSTANCE.entity = entity;
+            DedTools.EVENT_BUS.post(RowMount.get(type,message,username,time,entity));
+            return INSTANCE;
+        }
+    }
+
+    public static class RowMountMinus extends Cancellable {
+        protected static final RowMountMinus INSTANCE = new RowMountMinus();
+        public MessagesTypes type;
+        public Component message;
+        public String username;
+        public long time;
+        public String entity;
+        public static RowMountMinus get(MessagesTypes type, Component message, String username, long time, String entity) {
+            INSTANCE.setCancelled(false);
+            INSTANCE.type = type;
+            INSTANCE.message = message;
+            INSTANCE.username = username;
+            INSTANCE.time = time;
+            INSTANCE.entity = entity;
+            DedTools.EVENT_BUS.post(RowMount.get(type,message,username,time,entity));
+            return INSTANCE;
+        }
+    }
+
     public static class RowPluginload extends Cancellable {
         protected static final RowPluginload INSTANCE = new RowPluginload();
         public MessagesTypes type;
@@ -814,8 +875,8 @@ public class AuxProtectEvent {
         public long time;
         public String item;
         public int count;
-        public int damage;
-        public static RowBreakItem get(MessagesTypes type, Component message, String username, long time, String item, int count, int damage) {
+        public double damage;
+        public static RowBreakItem get(MessagesTypes type, Component message, String username, long time, String item, int count, double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -863,8 +924,8 @@ public class AuxProtectEvent {
         public long time;
         public String item;
         public int count;
-        public int damage;
-        public static RowBreakItemCountDamage get(MessagesTypes type, Component message, String username, long time,  String item, int count, int damage) {
+        public double damage;
+        public static RowBreakItemCountDamage get(MessagesTypes type, Component message, String username, long time,  String item, int count, double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1000,8 +1061,8 @@ public class AuxProtectEvent {
         public long time;
         public String item;
         public int count;
-        public int damage;
-        public static RowEnchant get(MessagesTypes type, Component message, String username, long time, String item, int count, int damage) {
+        public double damage;
+        public static RowEnchant get(MessagesTypes type, Component message, String username, long time, String item, int count, double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1027,8 +1088,8 @@ public class AuxProtectEvent {
         public long time;
         public String item;
         public int count;
-        public int damage;
-        public static RowEnchantCountDamage get(MessagesTypes type, Component message, String username, long time, String item, int count, int damage) {
+        public double damage;
+        public static RowEnchantCountDamage get(MessagesTypes type, Component message, String username, long time, String item, int count, double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1137,8 +1198,8 @@ public class AuxProtectEvent {
         public long time;
         public String target_entity;
         public String reason;
-        public int damage;
-        public static RowHurt get(MessagesTypes type, Component message, String username, long time, String target_entity, String reason, int damage) {
+        public double damage;
+        public static RowHurt get(MessagesTypes type, Component message, String username, long time, String target_entity, String reason, double damage) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1207,9 +1268,9 @@ public class AuxProtectEvent {
         public String username;
         public long time;
         public String target_entity;
-        public int hp;
+        public double hp;
         public String weapon;
-        public static RowKill get(MessagesTypes type, Component message, String username, long time, String target_entity, int hp, String weapon) {
+        public static RowKill get(MessagesTypes type, Component message, String username, long time, String target_entity, double hp, String weapon) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1234,8 +1295,8 @@ public class AuxProtectEvent {
         public String username;
         public long time;
         public String target_entity;
-        public int hp;
-        public static RowKill_HP get(MessagesTypes type, Component message, String username, long time, String target_entity, int hp) {
+        public double hp;
+        public static RowKill_HP get(MessagesTypes type, Component message, String username, long time, String target_entity, double hp) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1255,9 +1316,9 @@ public class AuxProtectEvent {
         public String username;
         public long time;
         public String target_entity;
-        public int hp;
+        public double hp;
         public String weapon;
-        public static RowKill_WeaponHP get(MessagesTypes type, Component message, String username, long time,  String target_entity, int hp, String weapon) {
+        public static RowKill_WeaponHP get(MessagesTypes type, Component message, String username, long time,  String target_entity, double hp, String weapon) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
@@ -1278,9 +1339,9 @@ public class AuxProtectEvent {
         public String username;
         public long time;
         public String target_entity;
-        public int hp;
+        public double hp;
         public String weapon;
-        public static RowKill_WeaponHPView get(MessagesTypes type, Component message, String username, long time, String target_entity, int hp, String weapon) {
+        public static RowKill_WeaponHPView get(MessagesTypes type, Component message, String username, long time, String target_entity, double hp, String weapon) {
             INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;

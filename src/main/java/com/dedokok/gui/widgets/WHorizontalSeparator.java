@@ -6,8 +6,10 @@
 package com.dedokok.gui.widgets;
 
 public abstract class WHorizontalSeparator extends WWidget {
-    protected String text;
+    public String text;
     protected double textWidth;
+    public boolean isTextLeft;
+    public boolean isJustText;
 
     public WHorizontalSeparator(String text) {
         this.text = text;

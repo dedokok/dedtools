@@ -29,31 +29,6 @@ public class Patrol extends Module {
     public static UUID target_uuid = null;
 
 
-
-//    private final Setting<Integer> maxRowsAmountSetting = sgGeneral.add(new IntSetting.Builder()
-//            .name("max-rows-amount")
-//            .description("Amount of CoreProtect rows you'll get at one page")
-//            .defaultValue(100)
-//            .min(1)
-//            .build()
-//    );
-
-
-//    private final ButtonSetting startGettingRowsSetting = sgGeneral.add(new ButtonSetting.Builder()
-//            .defaultValue(screen)
-//            .width(50)
-//            .onChanged(_ -> {
-//                this.enable();
-//                rows.clear();
-//                newRow=new Row();
-//                startTicks=0;
-//                updateOres();
-//                isStarted = true;
-//            })
-//            .name("start-getting-rows")
-//            .build()
-//    );
-
     private final Setting<Keybind>keyBindNextSetting = sgGeneral.add(new KeybindSetting.Builder()
             .name("keybind-next-vein")
             .description("Keybind to teleport to the next player")
@@ -82,7 +57,7 @@ public class Patrol extends Module {
         if(mc==null || mc.getConnection()==null || mc.player == null)return;
         playerIdNow++;
         if(playerIdNow>=mc.getConnection().getOnlinePlayers().size()){
-            mc.player.sendSystemMessage(Component.literal("Дошёл до конца списка игроков, начал сначала"));
+            mc.player.sendSystemMessage(Component.literal("Went to the player list's end, now it at the start"));
             playerIdNow=0;
         }
 
@@ -107,7 +82,7 @@ public class Patrol extends Module {
 
         playerIdNow--;
         if(playerIdNow<0){
-            mc.player.sendSystemMessage(Component.literal("Дошёл до начала списка игроков, начал с конца"));
+            mc.player.sendSystemMessage(Component.literal("Went to the player list's start, now it at the end"));
             playerIdNow=mc.getConnection().getOnlinePlayers().size()-1;
         }
 

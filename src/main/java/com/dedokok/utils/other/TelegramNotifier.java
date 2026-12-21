@@ -12,11 +12,6 @@ import java.time.Duration;
 
 import static com.dedokok.DedTools.mc;
 
-/**
- * Fires a fully non-blocking request to the Telegram Bot API's sendMessage
- * endpoint. Never touches the render/tick thread beyond kicking the async
- * call off, so it can't cause a game freeze even if Telegram is slow/down.
- */
 public final class TelegramNotifier {
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -30,9 +25,6 @@ public final class TelegramNotifier {
 
 
         if (token == null || token.isBlank() || chatId == null || chatId.isBlank()) {
-            //DedTools.LOGGER.warn("Telegram bot token/chat id is not set, " +
-            //        "notification skipped. Use /pw telegram <token> <chatId> to configure it.");
-
             return;
         }
 

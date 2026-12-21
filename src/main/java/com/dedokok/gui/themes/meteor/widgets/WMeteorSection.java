@@ -7,11 +7,13 @@ package com.dedokok.gui.themes.meteor.widgets;
 
 import com.dedokok.gui.renderer.GuiRenderer;
 import com.dedokok.gui.themes.meteor.MeteorWidget;
+import com.dedokok.gui.widgets.WHorizontalSeparator;
 import com.dedokok.gui.widgets.WWidget;
 import com.dedokok.gui.widgets.containers.WSection;
 import com.dedokok.gui.widgets.pressable.WTriangle;
 
 public class WMeteorSection extends WSection {
+
     public WMeteorSection(String title, boolean expanded, WWidget headerWidget) {
         super(title, expanded, headerWidget);
     }
@@ -28,15 +30,19 @@ public class WMeteorSection extends WSection {
             super(title);
         }
 
+
+
         @Override
         public void init() {
-            add(theme.horizontalSeparator(title)).expandX();
+            add(separator).expandX();
+            separator.isTextLeft=isTextHeaderLeft;
 
             if (headerWidget != null) add(headerWidget);
 
             triangle = new WHeaderTriangle();
             triangle.theme = theme;
             triangle.action = this::onClick;
+
 
             add(triangle);
         }

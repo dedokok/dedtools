@@ -3,7 +3,6 @@ package com.dedokok.gui;
  * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
  * Copyright (c) Meteor Development.
  */
-import com.dedokok.gui.screens.CoreAuxProtectScreen;
 import com.dedokok.gui.tabs.TabScreen;
 import com.dedokok.gui.widgets.containers.WTable;
 
@@ -22,6 +21,7 @@ import com.dedokok.renderer.text.TextRenderer;
 import com.dedokok.settings.Settings;
 import com.dedokok.systems.modules.Module;
 import com.dedokok.utils.classes.CoreProtect.LangClass;
+import com.dedokok.utils.classes.CoreProtect.PluginType;
 import com.dedokok.utils.misc.ISerializable;
 import com.dedokok.utils.misc.Keybind;
 import com.dedokok.utils.misc.Names;
@@ -33,6 +33,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public abstract class GuiTheme implements ISerializable<GuiTheme> {
@@ -146,14 +147,18 @@ public abstract class GuiTheme implements ISerializable<GuiTheme> {
         return dropdown(values, value);
     }
 
-    // Новый перегруженный метод для строк
-    public WDropdown<String> dropdownString(LangClass lang, ArrayList<LangClass> allLangs) {
-        String[]langs = new String[allLangs.size()];
-        for (int i = 0; i < allLangs.size(); i++) {
-            langs[i] = allLangs.get(i).lang_name;
+    public WDropdown<LangClass> dropdownString(LangClass lang, List<LangClass> allLangs, PluginType plugin) {
+        ArrayList<LangClass> list = new ArrayList<>();
+        for(LangClass langClass : allLangs) {
+            if(langClass.plugin.equals(plugin)) {
+                list.add(langClass);
+            }
         }
-        return dropdown(langs, lang.lang_name);
+        LangClass[] values = list.toArray(new LangClass[0]);
+        return dropdown(values, lang);
     }
+
+
 
 
 //    public <T extends List<?>> WDropdown<T> dropdownList(List<String> value) {
@@ -189,6 +194,7 @@ public abstract class GuiTheme implements ISerializable<GuiTheme> {
     public WSection section(String title) {
         return section(title, true);
     }
+
 
     public WWidget module(Module module) {
         return module(module, module.title);

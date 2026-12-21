@@ -72,7 +72,7 @@ public class MeteorStarscript {
     @PreInit()
     public static void init() {
         StandardLib.init(ss);
-        System.out.println("Вызвал init obamkakiller");
+
 
 
         // General

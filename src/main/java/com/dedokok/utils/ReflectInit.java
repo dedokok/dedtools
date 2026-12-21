@@ -47,7 +47,7 @@ public class ReflectInit {
     }
 
     private static <T extends Annotation> void reflectInit(Method task, Class<T> annotation, Set<Method> left, Map<Class<?>, List<Method>> byClass) {
-        System.out.println("Init: " + task.getDeclaringClass().getSimpleName() + "." + task.getName());
+        //System.out.println("Init: " + task.getDeclaringClass().getSimpleName() + "." + task.getName());
 
         left.remove(task);
 
@@ -66,7 +66,7 @@ public class ReflectInit {
         } catch (NullPointerException e) {
             throw new RuntimeException("Method \"%s\" using Init annotations from non-static context".formatted(task.getName()), e);
         }
-        System.out.println("Init: " + task.getDeclaringClass().getSimpleName() + "." + task.getName());
+        //System.out.println("Init: " + task.getDeclaringClass().getSimpleName() + "." + task.getName());
 
     }
 

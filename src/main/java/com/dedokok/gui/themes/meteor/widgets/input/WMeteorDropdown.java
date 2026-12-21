@@ -33,12 +33,17 @@ public class WMeteorDropdown<T> extends WDropdown<T> implements MeteorWidget {
         double s = theme.textHeight();
 
         renderBackground(renderer, this, pressed, mouseOver);
+        //try {
+            String text = get().toString();
 
-        String text = get().toString();
-        double w = theme.textWidth(text);
-        renderer.text(text, x + pad + maxValueWidth / 2 - w / 2, y + pad, theme.textColor.get(), false);
+            double w = theme.textWidth(text);
 
-        renderer.rotatedQuad(x + pad + maxValueWidth + pad, y + pad, s, s, 0, GuiRenderer.TRIANGLE, theme.textColor.get());
+            renderer.text(text, x + pad + maxValueWidth / 2 - w / 2, y + pad, theme.textColor.get(), false);
+
+            renderer.rotatedQuad(x + pad + maxValueWidth + pad, y + pad, s, s, 0, GuiRenderer.TRIANGLE, theme.textColor.get());
+//        } catch (Exception e) {
+//            System.out.println(e.getMessage());
+//        }
     }
 
     private static class WRoot extends WDropdownRoot implements MeteorWidget {

@@ -22,17 +22,17 @@ import java.util.Set;
 
 public class PlayerTracker extends Module {
 
-    private final SettingGroup hudPosGroup = settings.createGroup("Hud Customize");
+    //private final SettingGroup hudPosGroup = settings.createGroup("Hud Customize");
     private final SettingGroup telegramGroup = settings.createGroup("Telegram");
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
     private final SettingGroup massAddGroup = settings.createGroup("Mass add");
 
-    public static final int LINE_HEIGHT = 11;
-    public static final int PADDING = 4;
+//    public static final int LINE_HEIGHT = 11;
+//    public static final int PADDING = 4;
 
     public static List<PlayerNote>onlinePlayers = new ArrayList<>();
 
-    public static boolean isEnabled = false;
+//    public static boolean isEnabled = false;
 
     private static final Identifier LAYER_ID =
             Identifier.fromNamespaceAndPath(DedTools.MOD_ID, "player_list_hud");
@@ -83,7 +83,7 @@ public class PlayerTracker extends Module {
             .renderer(StarscriptTextBoxRenderer.class)
             .build()
     );
-    private final ButtonSetting buttonSetting = massAddGroup.add(new ButtonSetting.Builder()
+    private final ButtonSetting massAddPlayerButton = massAddGroup.add(new ButtonSetting.Builder()
             .defaultValue(screen)
             .width(50)
             .onChanged(_ -> {
@@ -148,7 +148,7 @@ public class PlayerTracker extends Module {
 
     private static final Set<String> previouslyOnline = new HashSet<>();
     private static boolean baselineCaptured = false;
-    private boolean isRegistered=false;
+//    private boolean isRegistered=false;
 
     int ticks = 0;
 
@@ -159,7 +159,6 @@ public class PlayerTracker extends Module {
         ticks=0;
         if (mc.player == null) {
 
-            // Not on a server (title screen / singleplayer pause / disconnected).
             if (!previouslyOnline.isEmpty()) {
                 previouslyOnline.clear();
             }
@@ -185,9 +184,6 @@ public class PlayerTracker extends Module {
         }
 
         if (!baselineCaptured) {
-            // We just connected. Don't fire notifications for people who were
-            // already on the server before we opened the game - only for
-            // genuinely new joins from this point on.
             previouslyOnline.clear();
             previouslyOnline.addAll(currentOnline);
             baselineCaptured = true;
@@ -234,7 +230,7 @@ public class PlayerTracker extends Module {
             if(note!=null){
                 message=message+" - "+note.description;
             }
-            message = message + " зашёл на сервер (" + serverAddress(mc) + ")";
+            message = message + " joined to the server (" + serverAddress(mc) + ")";
             TelegramNotifier.sendAsync(message ,botToken,chatId);
         }
     }
@@ -252,7 +248,7 @@ public class PlayerTracker extends Module {
         if (client.player != null) {
             return client.player.connection.getServerData().ip;
         }
-        return "неизвестный сервер";
+        return "unknown server";
     }
 
     public boolean isOnline(String name) {

@@ -9,7 +9,7 @@ import com.dedokok.DedTools;
 import com.dedokok.events.AuxProtect.AuxProtectOnMessage;
 import com.dedokok.events.CoreProtect.CoreProtectOnMessage;
 import com.dedokok.systems.modules.Feature.*;
-import com.dedokok.systems.modules.Feature.AutoReceiver;
+import com.dedokok.systems.modules.Feature.AutoAnswer;
 import com.dedokok.systems.modules.Feature.MessageAnnouncement;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -79,7 +79,7 @@ public class Modules extends System<Modules> {
         ClientLifecycleEvents.CLIENT_STOPPING.register(DP::onStopEvent);
 
         //add(new AutoReceiver());
-        AutoReceiver aR = new AutoReceiver();
+        AutoAnswer aR = new AutoAnswer();
         //ColourChatMessages CCM = new ColourChatMessages();
        // ClientReceiveMessageEvents.CHAT.register(aR::onChatMessage);
         ClientReceiveMessageEvents.GAME.register(aR::onGameMessage);
@@ -124,7 +124,7 @@ public class Modules extends System<Modules> {
         //add(AL);
 
 
-        CoreProtectTweaks tM = new CoreProtectTweaks();
+        CoreAuxProtectTweaks tM = new CoreAuxProtectTweaks();
         ClientSendMessageEvents.MODIFY_COMMAND.register(tM::onCommand);
         add(tM);
 

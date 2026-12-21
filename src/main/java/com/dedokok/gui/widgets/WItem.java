@@ -64,28 +64,4 @@ public class WItem extends WWidget {
     public void set(ItemStack itemStack) {
         this.itemStack = itemStack;
     }
-
-
-//    @Override
-//    public void onMouseMoved(double mouseX, double mouseY, double lastMouseX, double lastMouseY) {
-//       // if(!isFocused())return;
-//        //if (itemStack.getItemName().getString() != null) {
-//        if(itemStack.getCount() > 0 && mouseOver) {
-//            System.out.println(itemStack.toString());
-//            System.out.println("навёлся на " + itemStack.getDisplayName().getString());
-//        }
-//
-//        //}
-//
-//    }
-
-//    @Override
-//    public boolean onMouseClicked(MouseButtonEvent event, boolean doubled){
-//        double x = event.x();
-//        double y = event.y();
-//        if(isOver(x, y)){
-//            mc.player.connection.sendCommand();
-//        }
-//        return doubled;
-//    }
 }

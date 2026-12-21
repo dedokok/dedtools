@@ -5,6 +5,7 @@
 
 package com.dedokok.gui.screens.settings;
 
+import com.dedokok.DedTools;
 import com.dedokok.gui.GuiTheme;
 import com.dedokok.gui.WindowScreen;
 import com.dedokok.gui.utils.Cell;
@@ -17,11 +18,8 @@ import com.dedokok.gui.widgets.pressable.WButton;
 import com.dedokok.gui.widgets.pressable.WPressable;
 import com.dedokok.renderer.Texture;
 import com.dedokok.systems.config.Config;
-import com.dedokok.systems.modules.Feature.CoreProtectTweaks;
 import com.dedokok.utils.RegExUtils;
 import com.dedokok.utils.classes.CoreProtect.HistoryRecordClass;
-import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
-import com.dedokok.utils.classes.CoreProtect.RowFromRecordClass;
 import com.dedokok.utils.classes.Vein;
 
 import java.sql.PreparedStatement;
@@ -32,10 +30,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.dedokok.DedTools.mc;
-import static com.dedokok.systems.modules.Feature.CoreProtectTweaks.connection;
+import static com.dedokok.systems.modules.Feature.CoreAuxProtectTweaks.connection;
 
 public class CoreProtectCommandsHistoryScreen extends WindowScreen {
-    private static Texture EMPTY_SPAWN_EGG_TEXTURE;
 
     private ArrayList<HistoryRecordClass>history = new ArrayList<>();
 
@@ -50,7 +47,6 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
     public CoreProtectCommandsHistoryScreen(GuiTheme theme) {
         super(theme, "Select row");
         getHistories();
-//        // Filter
         filter = super.add(theme.textBox("")).minWidth(400).expandX().widget();
         filter.setFocused(true);
         filter.action = () -> {
@@ -78,15 +74,7 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
             a++;
             afterReload=false;
         }
-        // Filter
-//        WTextBox filter = add(theme.textBox("")).minWidth(400).expandX().widget();
-//        filter.setFocused(true);
-//
-//        filter.action = () -> {
-//            filterText = filter.get().trim();
-//            table.clear();
-//            initTable();
-//        };
+
 
         table = add(theme.table()).expandX().widget();
 
@@ -112,23 +100,16 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
         if (Config.get().syncListSettingWidths.get()) cell.group("sync-width");
         WTable table = cell.widget();
 
-//        // Sort
-//        Predicate<T> predicate = isLeft
-//                ? value -> this.includeValue(value)
-//                : this::includeValue;
-
-        //Iterable<T> sorted = SortingHelper.sort(iterable, predicate, this::getValueNames, filterText);
-
-        final int[] rowIdx = {0};
+        //final int[] rowIdx = {0};
         if(history!=null) {
             history.forEach(t -> {
                 if(!RegExUtils.isFind(t.command,filterText))return;
                 //WWidget widget = getValueWidget(t);
                 //if(widget!=null) {
-                WLabel label_id = table.add(theme.label("" + t.id)).minWidth(60).expandX().widget();
+                table.add(theme.label("" + t.id)).minWidth(60).expandX().widget();
                 WTextBox textBox = table.add(theme.textBox(t.command)).minWidth(600).expandX().widget();
                 textBox.enabled = false;
-                WLabel label = table.add(theme.label("" + t.rowsAmount)).minWidth(60).expandX().widget();
+                table.add(theme.label("" + t.rowsAmount)).minWidth(60).expandX().widget();
                 WButton button = table.add(theme.button("open")).minWidth(60).expandX().widget();
                 button.action = () ->{
                     //if(screen==null)return;
@@ -141,13 +122,6 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
                 button_remove.action = () ->{
                     removeHistory(t);
                 };
-                //button.action = () -> buttonAction.accept(t);
-//
-//                rowIdx[0]++;
-//                if (rowIdx[0] == 11) {
-//                    table.row();
-//                    rowIdx[0] = 0;
-//                }
                 table.row();
                 //}
             });
@@ -163,7 +137,7 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
 
     public void removeHistory(HistoryRecordClass record) {
         if(connection==null){
-            System.out.println("connection is null");
+            DedTools.LOG.warn("connection is null");
             return;
         }
         Thread.startVirtualThread(() -> {
@@ -201,45 +175,6 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
         };
     }
 
-//    protected boolean includeValue(Vein value) {
-//
-//        Predicate<Vein> filter = ((VeinsListSetting) setting).filter;
-//        if (filter == null) return BuiltInRegistries.BLOCK.getValue(Identifier.parse(value.rows.getFirst().getBlock())) != Blocks.AIR;
-//        return filter.test(value);
-//    }
-
-
-//    protected WWidget getValueWidget(HistoryRecordClass historyRow) {
-//        //if(value.isRemoved)return null;
-//        //Identifier itemId = Identifier.parse(value.rows.getFirst().getBlock());
-//
-//        //String tooltip = "";
-//        //tooltip = tooltip+value.rows.getFirst().getBlock();
-//        //tooltip = tooltip+"\n"+value.rows.getFirst().getUser();
-//        //int[] coords = BlockBreakFinder.unpack(value.rows.getFirst().getCoords());
-//        //tooltip = tooltip+"\n"+value.rows.getFirst().getWrld() + " "+ coords[0] + " "+coords[1]+" "+coords[2]+"\n";
-//
-//
-//        //SimpleDateFormat sdfEST = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss");
-//
-//       // sdfEST.setTimeZone(TimeZone.getTimeZone("Europe/Moscow"));
-//       // String date = sdfEST.format(value.rows.getFirst().getTimestamp()*1000);
-//
-//        //tooltip = tooltip+date;
-//
-//        //tooltip=tooltip+"\nsize: "+value.rows.size();
-//
-//
-//        //BlockBreakFinder.teleported_vein=value;
-//        //WBBFItem item = new WBBFItem(this,value.id,theme.item(DisplayItemUtils.toStack(BuiltInRegistries.ITEM.getValue(itemId))),
-//       //         coords[0],coords[1],coords[2],value.rows.getFirst().getUser(),date,value.rows.getFirst().getWrld());
-//        //tooltip=tooltip+"\nid: "+value.id;
-//        //item.tooltip=tooltip;
-//
-//
-//
-//        return item;
-//    }
     public boolean isFind(String pattern_str,String value){
         try {
             String regex = pattern_str;
@@ -253,11 +188,10 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
         return false;
     }
 
-    //ArrayList<HistoryRecordClass> history = null
-    //получить список обезьян
+
     public void getHistories(){
         if(connection==null){
-            System.out.println("connection is null");
+            DedTools.LOG.warn("connection is null");
             return;
         }
        // ArrayList<HistoryRecordClass> monkeyList = new ArrayList<>();
@@ -279,50 +213,9 @@ public class CoreProtectCommandsHistoryScreen extends WindowScreen {
                 //});
             }
         } catch (SQLException e) {
-            System.out.println("Не удалось получить список обезьян");
+            DedTools.LOG.warn("Не удалось получить список обезьян");
         }
 
         //return monkeyList;
     }
-
-//    public ArrayList<RowFromRecordClass> getHistoryRows(int id){
-//        //String sql = "UPDATE jails SET spawn_key = ?, jail_name = ? WHERE id = ?";
-//        ArrayList<RowFromRecordClass> list = new ArrayList<>();
-//        String sql = "SELECT * FROM rows WHERE history_id = ?";
-//        try (PreparedStatement pstmt = connection.prepareStatement(sql)){
-//            pstmt.setInt(1, id);
-//
-//            ResultSet rs = pstmt.executeQuery();;
-//
-//            while(rs.next()) {
-//                RowFromRecordClass row = new RowFromRecordClass();
-//               // row.amount = rs.getInt("amount");
-//                row.type =MessagesTypes.valueOf(rs.getString("type"));
-//                row.message = rs.getString("message");
-//                row.username =  rs.getString("username");
-//                row.time = rs.getLong("time");
-//                row.block = rs.getString("block");
-//                row.item =  rs.getString("item");
-//                row.entity = rs.getString("entity");
-//                row.newUsername =  rs.getString("new_username");
-//                row.text =  rs.getString("text");
-//                row.clicked = rs.getString("clicked");
-//                row.amount =  rs.getInt("amount");
-//                row.x = rs.getInt("x");
-//                row.y = rs.getInt("y");
-//                row.z =  rs.getInt("z");
-//                row.world = rs.getString("world");
-//                row.pageNow = rs.getInt("page_now");
-//                row.pageMax =  rs.getInt("page_now");
-//                list.add(row);
-//                //getLogger().info("id: "+jailId);
-//            }
-//        } catch (SQLException e) {
-//            System.out.println("Не удалось получить записи");
-//            return null;
-//        }
-//        return list;
-//    }
-
-
 }

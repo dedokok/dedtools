@@ -61,10 +61,10 @@ public class PlayerTrackerHud extends HudElement {
     @Override
     public void render(HudRenderer renderer) {
         boolean shouldStop = false;
-        String text = "Трекер игроков";
+        String text = "Player tracker";
         if(!Modules.get().isActive(PlayerTracker.class)) {
             shouldStop = true;
-            text= text+" ВЫКЛЮЧЕНО";
+            text= text+" OFF";
         }
         y_temp = this.y;
         width = 0;

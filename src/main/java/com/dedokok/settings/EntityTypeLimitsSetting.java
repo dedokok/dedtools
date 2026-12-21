@@ -45,43 +45,6 @@ public class EntityTypeLimitsSetting extends Setting<Set<EntityTypeLimit>> {
         String[] values = str.split(",");
         Set<EntityTypeLimit> entities = new ObjectOpenHashSet<>(values.length);
 
-//        try {
-//            for (String value : values) {
-//                EntityType<?> entity = parseId(BuiltInRegistries.ENTITY_TYPE, value);
-//                if (entity != null) entities.add(entity);
-//                else {
-//                    String lowerValue = value.trim().toLowerCase();
-//                    if (!groups.contains(lowerValue)) continue;
-//
-//                    for (EntityTypeLimit entityType : BuiltInRegistries.ENTITY_TYPE) {
-//                        if (filter != null && !filter.test(entityType)) continue;
-//
-//                        switch (lowerValue) {
-//                            case "animal" -> {
-//                                if (entityType.getCategory() == MobCategory.CREATURE) entities.add(entityType);
-//                            }
-//                            case "wateranimal" -> {
-//                                if (entityType.getCategory() == MobCategory.WATER_AMBIENT
-//                                    || entityType.getCategory() == MobCategory.WATER_CREATURE
-//                                    || entityType.getCategory() == MobCategory.UNDERGROUND_WATER_CREATURE
-//                                    || entityType.getCategory() == MobCategory.AXOLOTLS) entities.add(entityType);
-//                            }
-//                            case "monster" -> {
-//                                if (entityType.getCategory() == MobCategory.MONSTER) entities.add(entityType);
-//                            }
-//                            case "ambient" -> {
-//                                if (entityType.getCategory() == MobCategory.AMBIENT) entities.add(entityType);
-//                            }
-//                            case "misc" -> {
-//                                if (entityType.getCategory() == MobCategory.MISC) entities.add(entityType);
-//                            }
-//                        }
-//                    }
-//                }
-            //}
-//        } catch (Exception _) {
-//        }
-
         return entities;
         //return null;
     }
@@ -95,10 +58,7 @@ public class EntityTypeLimitsSetting extends Setting<Set<EntityTypeLimit>> {
     public Iterable<String> getSuggestions() {
         if (suggestions == null) {
             suggestions = new ArrayList<>(groups);
-//            ArrayList<EntityType<?>> list = new ArrayList<>();
-//            for(EntityTypeLimit typeLimit : get()) {
-//                list.add(typeLimit.type);
-//            }
+
             for (EntityType<?> entityType : BuiltInRegistries.ENTITY_TYPE) {
                 EntityTypeLimit typeLimit = isContainsType(entityType);
                 if(typeLimit == null) {

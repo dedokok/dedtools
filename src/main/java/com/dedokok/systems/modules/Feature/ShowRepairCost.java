@@ -13,6 +13,8 @@ public class ShowRepairCost extends Module {
         super(Categories.Feature, "ShowRepairCost", "Show how many xp levels you need to do smth with item in anvil",null);
     }
 
+    //it working from mixin so there are just turning bool
+
     @Override
     public void onActivate() {
         isActiveBool = true;

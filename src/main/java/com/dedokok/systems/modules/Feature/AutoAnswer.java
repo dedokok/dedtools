@@ -10,8 +10,8 @@ import com.dedokok.gui.widgets.containers.WVerticalList;
 import com.dedokok.gui.widgets.pressable.WButton;
 import com.dedokok.gui.widgets.pressable.WMinus;
 import com.dedokok.systems.modules.Categories;
-import com.dedokok.systems.modules.Feature.AutoReveiver.AutoReceiveBlock;
-import com.dedokok.systems.modules.Feature.AutoReveiver.AutoReceiveFactory;
+import com.dedokok.systems.modules.Feature.AutoAnswerer.AutoAnswerBlock;
+import com.dedokok.systems.modules.Feature.AutoAnswerer.AutoAnswerFactory;
 import com.dedokok.systems.modules.Module;
 import com.dedokok.utils.classes.SendMessagesTypes;
 import com.dedokok.utils.misc.text.MessageToSend;
@@ -29,16 +29,16 @@ import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
 import java.util.ArrayList;
 import java.util.List;
 
-public class AutoReceiver extends Module {
+public class AutoAnswer extends Module {
 
-    public AutoReceiver() {
-        super(Categories.Feature, "AutoReceiver", "AutoReceiver for messages",null);
+    public AutoAnswer() {
+        super(Categories.Feature, "AutoAnswer", "AutoAnswer for messages",null);
         runInMainMenu=true;
     }
 
     public static ArrayList<MessageToSend>messagesToSend = new ArrayList<>();
-    public static List<AutoReceiveBlock> messages = new ArrayList<>();
-    private final AutoReceiveFactory factory = new AutoReceiveFactory();
+    public static List<AutoAnswerBlock> messages = new ArrayList<>();
+    private final AutoAnswerFactory factory = new AutoAnswerFactory();
 
 
 
@@ -48,8 +48,8 @@ public class AutoReceiver extends Module {
     public void onPacket(PacketEvent.Receive event) {
         if(event.packet instanceof ClientboundSetTitleTextPacket title){
             mc.execute(() -> {
-                for(AutoReceiveBlock instruction : messages){
-                    if(instruction.getTypeSetting.get() == AutoReceiveBlock.GetTypes.Title) {
+                for(AutoAnswerBlock instruction : messages){
+                    if(instruction.getTypeSetting.get() == AutoAnswerBlock.GetTypes.Title) {
                         instruction.doMessage(title.text());
                     }
                 }
@@ -58,8 +58,8 @@ public class AutoReceiver extends Module {
         }
         if(event.packet instanceof ClientboundSetSubtitleTextPacket title){
             mc.execute(() -> {
-                for(AutoReceiveBlock instruction : messages){
-                    if(instruction.getTypeSetting.get() == AutoReceiveBlock.GetTypes.SubTitle) {
+                for(AutoAnswerBlock instruction : messages){
+                    if(instruction.getTypeSetting.get() == AutoAnswerBlock.GetTypes.SubTitle) {
                         instruction.doMessage(title.text());
                     }
                 }
@@ -70,8 +70,8 @@ public class AutoReceiver extends Module {
 
 
     public void onGameMessage(Component message, boolean overlay){
-        for(AutoReceiveBlock instruction : messages){
-            if(instruction.getTypeSetting.get() == AutoReceiveBlock.GetTypes.Chat) {
+        for(AutoAnswerBlock instruction : messages){
+            if(instruction.getTypeSetting.get() == AutoAnswerBlock.GetTypes.Chat) {
                 instruction.doMessage(message);
             }
         }
@@ -81,7 +81,7 @@ public class AutoReceiver extends Module {
         CompoundTag tag = super.toTag();
 
         ListTag list = new ListTag();
-        for (AutoReceiveBlock instruction : messages) {
+        for (AutoAnswerBlock instruction : messages) {
             CompoundTag mTag = new CompoundTag();
             mTag.putString("type", instruction.getTypeName());
             mTag.put("receive", instruction.toTag());
@@ -93,14 +93,14 @@ public class AutoReceiver extends Module {
         return tag;
     }
 
-    public static List<AutoReceiveBlock> readInstructionsFromTag(CompoundTag tag, AutoReceiveFactory factory) {
-        List<AutoReceiveBlock> receives = new ArrayList<>();
+    public static List<AutoAnswerBlock> readInstructionsFromTag(CompoundTag tag, AutoAnswerFactory factory) {
+        List<AutoAnswerBlock> receives = new ArrayList<>();
         ListTag list = tag.getListOrEmpty("receives");
 
         for (Tag tagII : list) {
             CompoundTag tagI = (CompoundTag) tagII;
             String type = tagI.getStringOr("type", "");
-            AutoReceiveBlock instruction = factory.createInstruction(type);
+            AutoAnswerBlock instruction = factory.createInstruction(type);
 
             if (instruction != null) {
                 CompoundTag instructionTag = (CompoundTag) tagI.get("receive");
@@ -130,7 +130,7 @@ public class AutoReceiver extends Module {
     private void fillWidget(GuiTheme theme, WVerticalList list) {
         list.clear();
 
-        for (AutoReceiveBlock message : messages) {
+        for (AutoAnswerBlock message : messages) {
             message.screen = screen;
 
             list.add(theme.settings(message.settings)).expandX();
@@ -159,7 +159,7 @@ public class AutoReceiver extends Module {
 
         WButton createCommand = controls.add(theme.button("New autoreceive")).expandX().widget();
         createCommand.action = () -> {
-            AutoReceiveBlock instruction = new AutoReceiveBlock();
+            AutoAnswerBlock instruction = new AutoAnswerBlock();
             messages.add(instruction);
             fillWidget(theme, list);
         };

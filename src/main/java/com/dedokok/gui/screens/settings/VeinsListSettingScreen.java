@@ -164,7 +164,7 @@ public class VeinsListSettingScreen extends CollectionContainerSettingScreen<Vei
     }
 
     private void resetPressed(WWidget w) {
-        if (w instanceof WPressable p) p.pressed = false;   // сделайте pressed доступным (не private)
+        if (w instanceof WPressable p) p.pressed = false;
 
         if (w instanceof WContainer c) {
             for (Cell<?> cell : c.cells) resetPressed(cell.widget());
@@ -215,11 +215,11 @@ public class VeinsListSettingScreen extends CollectionContainerSettingScreen<Vei
             item_y = event.mouseY;
         }
 
-        double px = mc.mouseHandler.xpos();   // пиксели окна, тот же масштаб, что в GuiHitTest.update
+        double px = mc.mouseHandler.xpos();
         double py = mc.mouseHandler.ypos();
 
         if (veinChoose == null && targetVein!=null) {
-            veinChoose = event.guiRenderer.createVeinMenu(this,targetVein);   // создание и init(): один раз
+            veinChoose = event.guiRenderer.createVeinMenu(this,targetVein);
             veinChoose.layer = 2;
         }
 
@@ -227,8 +227,8 @@ public class VeinsListSettingScreen extends CollectionContainerSettingScreen<Vei
         veinChoose = event.guiRenderer.renderVeinMenu(
                 veinChoose,
                 getRenderer().graphics,
-                item_x, item_y,          // позиция меню: статичная
-                px, py,                  // курсор: живой
+                item_x, item_y,
+                px, py,
                 event.tickDelta / 20
         );        //event.guiRenderer.renderWidget(quad,100,100,event.tickDelta);
         veinChoose.layer = 2;
@@ -238,18 +238,14 @@ public class VeinsListSettingScreen extends CollectionContainerSettingScreen<Vei
     @Override
     public void onClose() {
         if (!locked || lockedAllowClose) {
-            System.out.println("Тот");
             if(veinChoose!=null)closeWidget();
             closing = true;
-        }
-        else{
-            System.out.println("Не тот onClose");
         }
     }
 
     @Override
     public boolean keyPressed(@NonNull KeyEvent input) {
-        System.out.println("list screen: "+this.getClass().getSimpleName());
+        //System.out.println("list screen: "+this.getClass().getSimpleName());
 
         if (input.key() == GLFW.GLFW_KEY_ESCAPE) {
 

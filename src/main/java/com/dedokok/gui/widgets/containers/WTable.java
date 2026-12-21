@@ -85,30 +85,25 @@ public class WTable extends WContainer {
     protected void onCalculateSize() {
         calculateInfo();
 
-        // Reset
         rowWidths.clear();
 
         width = 0;
         height = 0;
 
-        // Loop over rows
         for (int rowI = 0; rowI < rows.size(); rowI++) {
             List<Cell<?>> row = rows.get(rowI);
 
             double rowWidth = 0;
 
-            // Loop over cells in the row
             for (int cellI = 0; cellI < row.size(); cellI++) {
                 // Calculate row width
                 if (cellI > 0) rowWidth += horizontalSpacing();
                 rowWidth += columnWidths.getDouble(cellI);
             }
 
-            // Store row width
             rowWidths.add(rowWidth);
             width = Math.max(width, rowWidth);
 
-            // Calculate height
             if (rowI > 0) height += verticalSpacing();
             height += rowHeights.getDouble(rowI);
         }
@@ -118,7 +113,6 @@ public class WTable extends WContainer {
     protected void onCalculateWidgetPositions() {
         double y = this.y;
 
-        // Loop over rows
         for (int rowI = 0; rowI < rows.size(); rowI++) {
             List<Cell<?>> row = rows.get(rowI);
 
@@ -129,7 +123,6 @@ public class WTable extends WContainer {
 
             double expandXAdd = rowExpandCellXCounts.getInt(rowI) > 0 ? (width - rowWidths.getDouble(rowI)) / rowExpandCellXCounts.getInt(rowI) : 0;
 
-            // Loop over cells in the row
             for (int cellI = 0; cellI < row.size(); cellI++) {
                 Cell<?> cell = row.get(cellI);
 
@@ -152,23 +145,19 @@ public class WTable extends WContainer {
     }
 
     private void calculateInfo() {
-        // Reset
         rowHeights.clear();
         columnWidths.clear();
         rowExpandCellXCounts.clear();
 
         Map<String, IntList> columnGroups = new HashMap<>();
 
-        // Loop over rows
         for (List<Cell<?>> row : rows) {
             double rowHeight = 0;
             int rowExpandXCount = 0;
 
-            // Loop over cells in the row
             for (int i = 0; i < row.size(); i++) {
                 Cell<?> cell = row.get(i);
 
-                // Calculate row height
                 rowHeight = Math.max(rowHeight, cell.padTop() + cell.widget().height + cell.padBottom());
 
                 // Calculate column width
@@ -177,17 +166,13 @@ public class WTable extends WContainer {
                 else columnWidths.set(i, Math.max(columnWidths.getDouble(i), cellWidth));
 
                 if (cell.group != null) columnGroups.computeIfAbsent(cell.group, _ -> new IntArrayList()).add(i);
-
-                // Calculate row expandX count
                 if (cell.expandCellX) rowExpandXCount++;
             }
 
-            // Store calculated info
             rowHeights.add(rowHeight);
             rowExpandCellXCounts.add(rowExpandXCount);
         }
 
-        // Normalize group widths
         columnGroups.values().forEach(columns -> {
             double maxWidth = Integer.MIN_VALUE;
             for (int i : columns) {

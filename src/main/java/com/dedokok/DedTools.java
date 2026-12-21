@@ -1,8 +1,7 @@
 package com.dedokok;
 
-//import com.dedokok.addons.AddonManager;
-//import com.dedokok.addons.MeteorAddon;
 import com.dedokok.events.AuxProtect.AuxProtectEvent;
+import com.dedokok.events.game.MinecraftStartedEvent;
 import com.dedokok.events.game.OpenScreenEvent;
 import com.dedokok.events.meteor.KeyInputEvent;
 import com.dedokok.events.meteor.MouseClickEvent;
@@ -96,7 +95,6 @@ public class DedTools implements ClientModInitializer {
 
 
 		LOG.info("Initializing {}", NAME);
-		// Pre-load
 		if (!FOLDER.exists()) {
 			FOLDER.getParentFile().mkdirs();
 			FOLDER.mkdir();
@@ -104,7 +102,6 @@ public class DedTools implements ClientModInitializer {
 		}
 
 
-		// Регистрируем lambda factory для своего пакета — обязательно ДО любых subscribe()
 		EVENT_BUS.registerLambdaFactory("com.dedokok", (lookupInMethod, klass) ->
 				(MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup())
 		);
@@ -136,6 +133,9 @@ public class DedTools implements ClientModInitializer {
 		GuiThemes.postInit();
 		GuiRenderer.init();
 		isStartedCountt=true;
+
+
+		DedTools.EVENT_BUS.post(MinecraftStartedEvent.get());
 	}
 
 
@@ -154,16 +154,8 @@ public class DedTools implements ClientModInitializer {
 
 		if (mc.player == null) return;
 
-		boolean using = mc.player.isUsingItem(); // если метод называется иначе — Ctrl+Click по mc.player, найди актуальное имя
-		if (using != lastUsingState) {
-			System.out.println("[DEBUG] isUsingItem changed: " + lastUsingState + " -> " + using + " at " + System.currentTimeMillis());
-			Thread.dumpStack();
-			lastUsingState = using;
-		}
-
 
 	}
-	private boolean lastUsingState = false;
 
 	@EventHandler
 	private void onKey(KeyInputEvent event) {

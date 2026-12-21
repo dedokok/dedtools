@@ -5,6 +5,7 @@ package com.dedokok.systems;/*
 
 
 import com.dedokok.DedTools;
+import com.dedokok.utils.classes.CoreProtect.CoreAuxLangs;
 import it.unimi.dsi.fastutil.objects.Reference2ReferenceOpenHashMap;
 import com.dedokok.events.game.GameLeftEvent;
 import com.dedokok.systems.config.Config;
@@ -41,6 +42,7 @@ public class Systems {
 
         add(new Profiles());
         add(new Hud());
+        add(new CoreAuxLangs());
 
         DedTools.EVENT_BUS.subscribe(Systems.class);
     }

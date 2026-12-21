@@ -9,7 +9,6 @@ import com.dedokok.systems.modules.Feature.blockesp.ESPBlock;
 import com.dedokok.systems.modules.Module;
 import com.dedokok.systems.modules.Modules;
 import com.dedokok.utils.RegExUtils;
-import com.dedokok.utils.classes.Coords;
 import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
 import com.dedokok.utils.classes.Row;
 import com.dedokok.utils.classes.Vein;
@@ -20,24 +19,18 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT;
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT;
 
 public class BlockBreakFinder extends Module {
     private int startTicks = 0;
-    private BlockBreakFinder blockBreakFinder;
+    //private BlockBreakFinder blockBreakFinder;
     public BlockBreakFinder() {
         super(Categories.Feature, "BlockBreakFinder", "Find broken blocks",null);
         runInMainMenu=true;
@@ -80,20 +73,20 @@ public class BlockBreakFinder extends Module {
 
 
 
-    private final Setting<TimeZones> timeZoneSetting = sgGeneral.add(new EnumSetting.Builder<TimeZones>()
-            .name("timezone")
-            .description("Timezone of your CoreProtect")
-            .defaultValue(TimeZones.Moscow)
-            .onChanged(mode -> {
-                disable();
-                stopProcess();
-            })
-            .build()
-    );
-    public enum TimeZones {
-        Moscow,
-        UTC
-    }
+//    private final Setting<TimeZones> timeZoneSetting = sgGeneral.add(new EnumSetting.Builder<TimeZones>()
+//            .name("timezone")
+//            .description("Timezone of your CoreProtect")
+//            .defaultValue(TimeZones.Moscow)
+//            .onChanged(mode -> {
+//                disable();
+//                stopProcess();
+//            })
+//            .build()
+//    );
+//    public enum TimeZones {
+//        Moscow,
+//        UTC
+//    }
 
 
     private final Setting<Boolean>enableESPSetting = sgGeneral.add(new BoolSetting.Builder()
@@ -354,7 +347,6 @@ public class BlockBreakFinder extends Module {
             return;
         }
         commandCooldown++;
-        System.out.println("commandCooldown++ = "+commandCooldown);
         int timeBetw = timeBetweenCommandsSetting.get();
         if(commandCooldown>= timeBetw){
             if(!isSentLookupCommand){
@@ -362,9 +354,9 @@ public class BlockBreakFinder extends Module {
             }
             else{
                 if(pageNow<=maxPages && isHandledEndMessage){
-                    System.out.println("вызов sendList. commandColdown = "+commandCooldown+". TimeBetw = "+timeBetw);
+                    //System.out.println("вызов sendList. commandColdown = "+commandCooldown+". TimeBetw = "+timeBetw);
 
-                    System.out.println("вызов sendList. pageNow = "+pageNow+". maxPages = "+maxPages + ". isHandledEndMessage = "+isHandledEndMessage);
+                    //System.out.println("вызов sendList. pageNow = "+pageNow+". maxPages = "+maxPages + ". isHandledEndMessage = "+isHandledEndMessage);
                     sendListCommand();
                 }
             }
@@ -629,7 +621,7 @@ public class BlockBreakFinder extends Module {
     }
 
     @EventHandler
-    public void onRowsCountMessage(CoreProtectEvent.SystemFoundRowsAmount event) {
+    public void onRowsCountMessage(CoreProtectEvent.systemFoundSummaryRowsAmount event) {
         if (!isStarted)return;
         if (!isHandledRowsCountMessage) {
             int rows_count = event.amount;
@@ -767,12 +759,9 @@ public class BlockBreakFinder extends Module {
         if(mc != null && mc.player != null) {
 
             mc.player.connection.sendCommand("co l " + pageNow);
-            mc.player.sendOverlayMessage(Component.literal("Получил страницу " + pageNow).withColor(TextColor.GREEN));
+            mc.player.sendOverlayMessage(Component.literal("Got page " + pageNow).withColor(TextColor.GREEN));
             commandCooldown = 0;
-            System.out.println("Отправил /co l "+pageNow +". commandCooldown = "+commandCooldown);
-        }
-        else{
-            System.out.println("не смог отправить /co l. commandCooldown = "+commandCooldown);
+            //System.out.println("Отправил /co l "+pageNow +". commandCooldown = "+commandCooldown);
         }
 
     }
@@ -858,12 +847,10 @@ public class BlockBreakFinder extends Module {
 
 
     public static long pack(int x, int y, int z) {
-        // Смещаем Y в положительный диапазон (например, +64)
-        long ry = (long) (y + 64) & 0xFFF; // 12 бит для Y (0 - 4095)
-        long rx = (long) x & 0x3FFFFFF;   // 26 бит для X
-        long rz = (long) z & 0x3FFFFFF;   // 26 бит для Z
+        long ry = (long) (y + 64) & 0xFFF;
+        long rx = (long) x & 0x3FFFFFF;
+        long rz = (long) z & 0x3FFFFFF;
 
-        // Собираем в один long: X занимает старшие биты, затем Z, Y — младшие
         return (rx << 38) | (rz << 12) | ry;
     }
 
@@ -872,7 +859,6 @@ public class BlockBreakFinder extends Module {
         int z = (int) ((packed >> 12) & 0x3FFFFFF);
         int x = (int) ((packed >> 38) & 0x3FFFFFF);
 
-        // Коррекция знака для 26-битных чисел
         if ((x & (1 << 25)) != 0) x -= (1 << 26);
         if ((z & (1 << 25)) != 0) z -= (1 << 26);
 

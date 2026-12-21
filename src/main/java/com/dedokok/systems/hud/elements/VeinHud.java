@@ -70,7 +70,7 @@ public class VeinHud extends HudElement {
         boolean shouldStop = false;
 
 
-        String text = "Параметры жилы: ";
+        String text = "Vein stats: ";
         if(BlockBreakFinder.teleported_vein==null){
             shouldStop = true;
         }
@@ -99,27 +99,27 @@ public class VeinHud extends HudElement {
 
             if(mc.player == null)return;
 
-            String username_string = "Игрок: " + vein.rows.getFirst().getUser();
+            String username_string = "Player: " + vein.rows.getFirst().getUser();
             updateSize(renderer, username_string,false);
-            String health_string = "Тип блока: " + vein.rows.getFirst().getBlock();
+            String health_string = "Block type: " + vein.rows.getFirst().getBlock();
             updateSize(renderer, health_string,false);
 
             int[] coords = unpack(vein.rows.getFirst().getCoords());
             int x = coords[0], y = coords[1], z = coords[2];
-            String coords_string = "Координаты: " + x+" "+y+" "+z;
+            String coords_string = "Cords: " + x+" "+y+" "+z;
             updateSize(renderer, coords_string,false);
 
-            String world_string = "Мир: "+vein.rows.getFirst().getWrld();
+            String world_string = "World: "+vein.rows.getFirst().getWrld();
             updateSize(renderer, world_string,false);
 
 
             SimpleDateFormat sdfEST = new SimpleDateFormat("dd.MM.yyyy HH:mm:ss");
             sdfEST.setTimeZone(TimeZone.getTimeZone("Europe/Moscow"));
             String date = sdfEST.format(vein.rows.getFirst().getTimestamp()*1000);
-            String date_string = "Дата: "+date;
+            String date_string = "Date: "+date;
             updateSize(renderer, date_string,false);
 
-            String size_string = "Количество блоков: " + vein.rows.size();
+            String size_string = "Blocks amount: " + vein.rows.size();
             updateSize(renderer, size_string,false);
 
             String id_string = "Id: " + vein.id+"/"+(BlockBreakFinder.veinsArrayList.size()-1);

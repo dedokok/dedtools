@@ -5,6 +5,7 @@
 
 package com.dedokok.gui.screens.settings;
 
+import com.dedokok.DedTools;
 import com.dedokok.gui.GuiTheme;
 import com.dedokok.gui.WindowScreen;
 import com.dedokok.gui.utils.Cell;
@@ -15,7 +16,7 @@ import com.dedokok.gui.widgets.containers.WVerticalList;
 import com.dedokok.gui.widgets.input.WTextBox;
 import com.dedokok.gui.widgets.pressable.WButton;
 import com.dedokok.systems.config.Config;
-import com.dedokok.systems.modules.Feature.CoreProtectTweaks;
+import com.dedokok.systems.modules.Feature.CoreAuxProtectTweaks;
 import com.dedokok.utils.RegExUtils;
 import com.dedokok.utils.classes.CoreProtect.MessagesTypes;
 import com.dedokok.utils.classes.CoreProtect.RowFromRecordClass;
@@ -31,8 +32,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.dedokok.DedTools.mc;
-import static com.dedokok.systems.modules.Feature.CoreProtectTweaks.connection;
-import static com.dedokok.systems.modules.Feature.CoreProtectTweaks.convertRowsToESP;
+import static com.dedokok.systems.modules.Feature.CoreAuxProtectTweaks.connection;
+import static com.dedokok.systems.modules.Feature.CoreAuxProtectTweaks.convertRowsToESP;
 
 public class CoreProtectHistoryRowScreen extends WindowScreen {
 
@@ -139,7 +140,7 @@ public class CoreProtectHistoryRowScreen extends WindowScreen {
                         if(mc!=null && mc.getConnection()!=null){
                             mc.getConnection().sendCommand("co tp "+t.world + " "+t.x+" "+t.y+" "+t.z);
                             convertRowsToESP(rows);
-                            CoreProtectTweaks.ticksAfterTp=0;
+                            CoreAuxProtectTweaks.ticksAfterTp=0;
                         }
                     };
                 }
@@ -204,7 +205,7 @@ public class CoreProtectHistoryRowScreen extends WindowScreen {
                 list.add(row);
             }
         } catch (SQLException e) {
-            System.out.println("Не удалось получить записи");
+            DedTools.LOG.warn("Не удалось получить записи");
             return null;
         }
         return list;

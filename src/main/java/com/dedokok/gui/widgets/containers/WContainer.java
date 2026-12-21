@@ -43,15 +43,7 @@ public abstract class WContainer extends WWidget {
     }
 
     public void clear() {
-//        if (!mc.isSameThread()) {
-//            new Throwable("clear UI меняется не из потока рендера: " + Thread.currentThread().getName()).printStackTrace();
-//            return;
-//        }
         if (!cells.isEmpty()) {
-//            if (!mc.isSameThread()) {
-//                new Throwable("clear in UI меняется не из потока рендера: " + Thread.currentThread().getName()).printStackTrace();
-//                return;
-//            }
 
             cells.clear();
             invalidate();
@@ -59,9 +51,7 @@ public abstract class WContainer extends WWidget {
     }
 
     public void remove(Cell<?> cell) {
-//        if (!mc.isSameThread()) {
-//            new Throwable("UI меняется не из потока рендера: " + Thread.currentThread().getName()).printStackTrace();
-//        }
+
         if (cells.remove(cell)) invalidate();
     }
 

@@ -7,6 +7,7 @@ package com.dedokok.gui.widgets.containers;
 
 import com.dedokok.gui.renderer.GuiRenderer;
 import com.dedokok.gui.utils.Cell;
+import com.dedokok.gui.widgets.WHorizontalSeparator;
 import com.dedokok.gui.widgets.WWidget;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.util.Mth;
@@ -18,8 +19,12 @@ public abstract class WSection extends WVerticalList {
 
     protected String title;
 
+    public boolean isTextHeaderLeft;
+    public boolean isJustText;
+    public WHorizontalSeparator separator;
+
     protected boolean expanded;
-    protected double animProgress;
+    public double animProgress;
 
     private WHeader header;
     protected final WWidget headerWidget;
@@ -40,8 +45,17 @@ public abstract class WSection extends WVerticalList {
     public void init() {
         header = createHeader();
         header.theme = theme;
+        separator =  theme.horizontalSeparator(title);
+        separator.isTextLeft=isTextHeaderLeft;
+        separator.isJustText=isJustText;
+
 
         super.add(header).expandX();
+    }
+
+    public void setTitle(String title){
+        this.title = title;
+        invalidate();
     }
 
     @Override

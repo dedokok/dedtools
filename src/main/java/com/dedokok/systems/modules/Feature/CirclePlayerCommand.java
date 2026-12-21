@@ -52,7 +52,7 @@ public class CirclePlayerCommand extends Module {
         runInMainMenu = true;
     }
 
-    public static List<CirclePlayerBlock> commands = new ArrayList<>();
+    //public static List<CirclePlayerBlock> commands = new ArrayList<>();
     private final CirclePlayerBlockFactory factory = new CirclePlayerBlockFactory();
 
     private final SettingGroup sgStyle = settings.createGroup("Style");
@@ -142,14 +142,6 @@ public class CirclePlayerCommand extends Module {
             .build()
     );
 
-//    private final Setting<Double> scale = sgGeneral.add(new DoubleSetting.Builder()
-//            .name("scale")
-//            .description("The scale of the nametag.")
-//            .defaultValue(1.1)
-//            .min(0.1)
-//            .build()
-//    );
-
 
 
 
@@ -159,15 +151,6 @@ public class CirclePlayerCommand extends Module {
 
     Entity hover_entity = null;
     private Entity target_entity = null;
-
-    @EventHandler
-    public void rowEvent(AuxProtectEvent.Row event){
-         System.out.println("row event "+event.type);
-    }
-    @EventHandler
-    public void rowPosEvent(AuxProtectEvent.RowPos event){
-        System.out.println("rowPos event "+event.type);
-    }
 
 
     @EventHandler
@@ -277,7 +260,7 @@ public class CirclePlayerCommand extends Module {
         Color color = circleColorSetting.get();
 
         Entity entity = target_entity!=null ?target_entity: hover_entity;
-        if (entity == null) return;
+        if (entity == null || !mc.player.hasLineOfSight(entity)) return;
         double x = entity.xo + (entity.getX() - entity.xo) * event.tickDelta;
         double y = entity.yo + (entity.getY() - entity.yo) * event.tickDelta;
         double z = entity.zo + (entity.getZ() - entity.zo) * event.tickDelta;
@@ -453,15 +436,11 @@ public class CirclePlayerCommand extends Module {
             CirclePlayerClass command = new CirclePlayerClass();
 
 
-            if (command != null) {
-                //CompoundTag commandTag = (CompoundTag) tagI.get("command");
-                //if (commandTag != null) command.fromTag(commandTag);
-                command.sendString=tagI.getStringOr("command", "");
-                String type = tagI.getStringOr("type", "");
-                command.type = MessageTypes.valueOf(type);
-                command.enabled = tagI.getBooleanOr("enabled", false);
-                commandList.add(command);
-            }
+            command.sendString=tagI.getStringOr("command", "");
+            String type = tagI.getStringOr("type", "");
+            command.type = MessageTypes.valueOf(type);
+            command.enabled = tagI.getBooleanOr("enabled", false);
+            commandList.add(command);
         }
 
         return commandList;
@@ -511,43 +490,11 @@ public class CirclePlayerCommand extends Module {
               reload();
         };
 
-        WLabel label_send = table.add(theme.label("Send string")).widget();
-        WLabel label_type = table.add(theme.label("Type")).widget();
+//        WLabel label_send = table.add(theme.label("Send string")).widget();
+//        WLabel label_type = table.add(theme.label("Type")).widget();
         table.row();
 
 
-//        for (CirclePlayerBlock command : commands) {
-//            command.screen = screen;
-//            //WDropdown<MessageTypes>dropdown = list.add(theme.dropdown(command.sendTypeSetting.get())).widget();
-//            WTextBox textBox = table.add(theme.textBox(command.commandSetting.get())).minWidth(100).widget();
-//            WDropdown<MessageTypes>dropdown = table.add(theme.dropdown(command.sendTypeSetting.get())).widget();
-//            WCheckbox checkbox = table.add(theme.checkbox(command.enabled)).widget();
-//            checkbox.action = ()->{
-//                command.enabled = checkbox.checked;
-//            };
-//            //list.add(theme.settings(command.settings)).expandX();
-//
-//            //WContainer container = list.add(theme.horizontalList()).expandX().widget();
-//
-//
-////            WButton copy = container.add(theme.button("copy")).right().widget();
-//            WButton copy = table.add(theme.button("copy")).widget();
-//            copy.tooltip = "Duplicate send.";
-//            copy.action = () -> {
-//                commands.add(commands.indexOf(command), command.copy());
-//                fillWidget(theme, list);
-//            };
-//
-////            WMinus remove = container.add(theme.minus()).right().widget();
-//            WMinus remove = table.add(theme.minus()).widget();
-//
-//            remove.tooltip = "Remove send.";
-//            remove.action = () -> {
-//                commands.remove(command);
-//                fillWidget(theme, list);
-//            };
-//            table.row();
-//        }
 
         for (CirclePlayerClass send : sends) {
             //command.screen = screen;

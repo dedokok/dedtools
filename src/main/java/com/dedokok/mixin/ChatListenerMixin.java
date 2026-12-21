@@ -38,11 +38,11 @@ public abstract class ChatListenerMixin implements IChatListener {
 //        System.out.println("получил сообщение: "+message.getString());
 //    }
 
-    @Inject(method = "handlePlayerChatMessage", at = @At("HEAD"))
-    private void onHandleSystemMessage(PlayerChatMessage message, GameProfile sender, ChatType.Bound boundChatType, CallbackInfo ci) {
-        System.out.println("!!! HANDLE SYSTEM MESSAGE !!!");
-        System.out.println("message = " + message.decoratedContent().getString());
-    }
+//    @Inject(method = "handlePlayerChatMessage", at = @At("HEAD"))
+//    private void onHandleSystemMessage(PlayerChatMessage message, GameProfile sender, ChatType.Bound boundChatType, CallbackInfo ci) {
+//        System.out.println("системное");
+//        System.out.println("message = " + message.decoratedContent().getString());
+//    }
 
     @Override
     public GameProfile meteor$getSender() {

@@ -246,7 +246,7 @@ public class GuiRenderer {
                                       double mouseX, double mouseY,
                                       double delta) {
         Utils.unscaledProjection();
-        boolean toReturn = false;
+        //boolean toReturn = false;
         //if (tooltip != null && !tooltip.equals(lastTooltip)) {
 
 
@@ -272,7 +272,7 @@ public class GuiRenderer {
         veinWidget.calculateSize();
         veinWidget.calculateWidgetPositions();
 
-        veinWidget.mouseMoved(mouseX, mouseY, lastMouseX, lastMouseY);   // <-- эта строка
+        veinWidget.mouseMoved(mouseX, mouseY, lastMouseX, lastMouseY);
         lastMouseX = mouseX;
         lastMouseY = mouseY;
 
@@ -287,7 +287,7 @@ public class GuiRenderer {
 
         setAlpha(1);
 
-        toReturn = true;
+        //toReturn = true;
 
 
         veinWidget.layer=1;

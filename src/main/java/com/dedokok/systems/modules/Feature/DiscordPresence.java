@@ -7,15 +7,15 @@ package com.dedokok.systems.modules.Feature;
 
 //Created by squidoodly
 
+
+//this is reworked module from original meteorclient because their discord rpc lib doesnt work
+
 import dev.firstdark.rpc.DiscordRpc;
 import dev.firstdark.rpc.enums.ActivityType;
 import dev.firstdark.rpc.enums.ErrorCode;
 import dev.firstdark.rpc.handlers.RPCEventHandler;
 import dev.firstdark.rpc.models.DiscordRichPresence;
-import dev.firstdark.rpc.models.User;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
-//import meteordevelopment.discordipc.DiscordIPC;
-//import meteordevelopment.discordipc.RichPresence;
 import com.dedokok.DedTools;
 import com.dedokok.events.game.OpenScreenEvent;
 import com.dedokok.events.world.TickEvent;
@@ -215,21 +215,15 @@ private static final DiscordRpc rpc = new DiscordRpc();
 
 
     RPCEventHandler handler = new RPCEventHandler() {
-        @Override
-        public void ready(User user) {
-            System.out.println("Ready");
-            //enableDiscordPresence();
-            System.out.println(user.getUsername());
-        }
 
         @Override
         public void disconnected(ErrorCode errorCode, String message) {
-            System.out.println("Disconnected " + errorCode + " - " + message);
+            DedTools.LOG.warn("Discord disconnected " + errorCode + " - " + message);
         }
 
         @Override
         public void errored(ErrorCode errorCode, String message) {
-            System.out.println("Errored " + errorCode + " - " + message);
+            DedTools.LOG.warn("Errored " + errorCode + " - " + message);
         }
     };
 
@@ -373,7 +367,7 @@ private static final DiscordRpc rpc = new DiscordRpc();
                 else if (mc.gui.screen() instanceof ManageServerScreen) state = ("Adding server");
                 else if (mc.gui.screen() instanceof ConnectScreen || mc.gui.screen() instanceof DirectJoinServerScreen)
                     state = ("Connecting to server");
-                else if (mc.gui.screen() instanceof WidgetScreen) state = ("Browsing Meteor's GUI");
+                else if (mc.gui.screen() instanceof WidgetScreen) state = ("Browsing not Meteor's GUI)");
                 else if (mc.gui.screen() instanceof OptionsScreen || mc.gui.screen() instanceof SkinCustomizationScreen || mc.gui.screen() instanceof SoundOptionsScreen || mc.gui.screen() instanceof VideoSettingsScreen || mc.gui.screen() instanceof ControlsScreen || mc.gui.screen() instanceof LanguageSelectScreen || mc.gui.screen() instanceof ChatOptionsScreen || mc.gui.screen() instanceof PackSelectionScreen || mc.gui.screen() instanceof AccessibilityOptionsScreen)
                     state = ("Changing options");
                 else if (mc.gui.screen() instanceof WinScreen) state = ("Reading credits");
@@ -397,8 +391,6 @@ private static final DiscordRpc rpc = new DiscordRpc();
             }
         }
 
-        // Update
-        //if (update) DiscordIPC.setActivity(rpc);
 
         if (update) {
             updateDiscordPresence();

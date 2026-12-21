@@ -14,10 +14,13 @@ public class WMeteorHorizontalSeparator extends WHorizontalSeparator implements 
     public WMeteorHorizontalSeparator(String text) {
         super(text);
     }
+    String prevText;
 
     @Override
     protected void onRender(GuiRenderer renderer, double mouseX, double mouseY, double delta) {
         if (text == null) renderWithoutText(renderer);
+        else if(isTextLeft) renderWithTextLeft(renderer);
+        else if (isJustText) renderWithJustText(renderer);
         else renderWithText(renderer);
     }
 
@@ -44,4 +47,41 @@ public class WMeteorHorizontalSeparator extends WHorizontalSeparator implements 
         renderer.text(text, x + textStart + s, y, theme.separatorText.get(), false);
         renderer.quad(x + textEnd, y + offsetY, width - textEnd, h, theme.separatorCenter.get(), theme.separatorEdges.get());
     }
+    private void renderWithTextLeft(GuiRenderer renderer) {
+        MeteorGuiTheme theme = theme();
+        double s = theme.scale(2);
+        double h = theme.scale(1);
+
+        double textStart = Math.round(width / 2.0 - textWidth / 2.0 - s);
+        double textEnd = s + textWidth + s;
+
+        double offsetY = Math.round(height / 2.0);
+        if(!text.equals(prevText)) {
+            textWidth = theme.textWidth(text);
+            prevText = text;
+        }
+        //renderer.quad(x, y + offsetY, textStart, h, theme.separatorEdges.get(), theme.separatorCenter.get());
+        renderer.text(text, x + s, y, theme.separatorText.get(), false);
+        renderer.quad(x + textEnd, y + offsetY, width - textEnd, h, theme.separatorCenter.get(), theme.separatorEdges.get());
+    }
+
+    private void renderWithJustText(GuiRenderer renderer) {
+        MeteorGuiTheme theme = theme();
+        double s = theme.scale(2);
+        double h = theme.scale(1);
+
+        double textStart = Math.round(width / 2.0 - textWidth / 2.0 - s);
+        double textEnd = s + textWidth + s;
+
+        double offsetY = Math.round(height / 2.0);
+        if(!text.equals(prevText)) {
+            textWidth = theme.textWidth(text);
+            prevText = text;
+        }
+        //renderer.quad(x, y + offsetY, textStart, h, theme.separatorEdges.get(), theme.separatorCenter.get());
+        renderer.text(text, x + s, y, theme.separatorText.get(), false);
+       // renderer.quad(x + textEnd, y + offsetY, width - textEnd, h, theme.separatorCenter.get(), theme.separatorEdges.get());
+    }
+
+
 }

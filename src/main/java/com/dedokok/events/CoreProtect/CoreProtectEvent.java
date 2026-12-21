@@ -238,6 +238,46 @@ public class CoreProtectEvent {
             INSTANCE.amount = amount;
             return INSTANCE;
         }
+    }    //itemDeposited
+    public static class RowItemDeposited extends Cancellable {
+        protected static final RowItemDeposited INSTANCE = new RowItemDeposited();
+        public MessagesTypes type;
+        public Component message;
+        public String username;
+        public long time;
+        public String item;
+        public int amount;
+
+        public static RowItemDeposited get(MessagesTypes type, Component message,String username, long time, String item,  int amount) {            INSTANCE.setCancelled(false);
+            INSTANCE.type = type;
+            INSTANCE.message = message;
+            INSTANCE.username = username;
+            INSTANCE.time = time;
+            INSTANCE.item = item;
+            INSTANCE.amount = amount;
+            return INSTANCE;
+        }
+    }
+
+    //itemWithdrew
+    public static class RowItemWithdrew extends Cancellable {
+        protected static final RowItemWithdrew INSTANCE = new RowItemWithdrew();
+        public MessagesTypes type;
+        public Component message;
+        public String username;
+        public long time;
+        public String item;
+        public int amount;
+
+        public static RowItemWithdrew get(MessagesTypes type, Component message,String username, long time, String item,  int amount) {            INSTANCE.setCancelled(false);
+            INSTANCE.type = type;
+            INSTANCE.message = message;
+            INSTANCE.username = username;
+            INSTANCE.time = time;
+            INSTANCE.item = item;
+            INSTANCE.amount = amount;
+            return INSTANCE;
+        }
     }
 
 
@@ -535,13 +575,13 @@ public class CoreProtectEvent {
 
 
 
-    //systemFoundRowsAmount
-    public static class SystemFoundRowsAmount extends Cancellable {
-        protected static final SystemFoundRowsAmount INSTANCE = new SystemFoundRowsAmount();
+    //systemFoundSummaryRowsAmount
+    public static class systemFoundSummaryRowsAmount extends Cancellable {
+        protected static final systemFoundSummaryRowsAmount INSTANCE = new systemFoundSummaryRowsAmount();
         public MessagesTypes type;
         public Component message;
         public int amount;
-        public static SystemFoundRowsAmount get(MessagesTypes type, Component message, int amount) {            INSTANCE.setCancelled(false);
+        public static systemFoundSummaryRowsAmount get(MessagesTypes type, Component message, int amount) {            INSTANCE.setCancelled(false);
             INSTANCE.type = type;
             INSTANCE.message = message;
             INSTANCE.amount = amount;

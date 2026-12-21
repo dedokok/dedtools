@@ -10,8 +10,9 @@ import java.util.List;
 
 import static com.dedokok.DedTools.mc;
 
+
+//это костыль для многослойнойных виджетов. Использую только в окне выкопанных жил blockbreakfinder
 public final class GuiHitTest {
-    /** Допуск при сравнении координат: события и рендер могут отдавать мышь с разным округлением. */
 
     private static WWidget topmost;
     private static double mouseX = Double.NaN, mouseY = Double.NaN;
@@ -30,7 +31,6 @@ public final class GuiHitTest {
     private static final java.util.Map<WWidget, Floating> floating = new java.util.LinkedHashMap<>();
     private static long frame;
 
-    /** Вызывать каждый кадр, пока виджет рисуется. Перестали вызывать - через пару кадров он пропадёт из реестра. */
     public static void register(WWidget w) {
         register(w, 1.0);
     }
@@ -41,10 +41,6 @@ public final class GuiHitTest {
         f.seen = frame;
     }
 
-    public static void unregister(WWidget w) {
-        floating.remove(w);   // необязательно: для мгновенного снятия
-    }
-    /** Вызывать раз в кадр до отрисовки дерева, с теми же координатами, что уйдут в root.render. */
     public static void update(WWidget root, double x, double y) {
         mouseX = x;
         mouseY = y;
@@ -74,14 +70,10 @@ public final class GuiHitTest {
         mouseX = mouseY = Double.NaN;
     }
 
-    public static WWidget getTopmost() {
-        return topmost;
-    }
 
     private static double eps() {
         return mc.getWindow().getGuiScale() + 1;
     }
-    /** true, если виджет находится под курсором, но его перекрывает другой виджет более высокого приоритета. */
     public static boolean isBlocked(WWidget w, double x, double y) {
         WWidget top = topmost;
         if (top == null || w == top) return false;
@@ -99,13 +91,6 @@ public final class GuiHitTest {
 
         int layer = Math.max(parentLayer, w.layer);
 
-        if(layer>0){
-            int a;
-            a = 2;
-            a++;
-        }
-
-        // сам виджет: его границы + отсечение предков (для скролла)
         if (w.isOverRaw(x, y)) {
             if (x >= cx1) {
                 if (x <= cx2)
@@ -122,7 +107,6 @@ public final class GuiHitTest {
 
         if (!(w instanceof WContainer container)) return;
 
-        // дети видят отсечение родителя, суженное самим родителем, если он режет содержимое
         if (clips(w)) {
             cx1 = Math.max(cx1, w.x);
             cy1 = Math.max(cy1, w.y);
@@ -136,7 +120,6 @@ public final class GuiHitTest {
         }
     }
 
-    /** Контейнеры, которые обрезают содержимое по своим границам. Добавьте сюда свои, если есть. */
     private static boolean clips(WWidget w) {
         return w instanceof WView;
     }

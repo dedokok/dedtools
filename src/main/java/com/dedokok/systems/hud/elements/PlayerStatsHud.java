@@ -66,13 +66,13 @@ public class PlayerStatsHud extends HudElement {
     public void render(HudRenderer renderer) {
         boolean shouldStop = false;
 
-        String text = "Статистика игрока: ";
+        String text = "Player stats: ";
         if(targetUUID==null){
             player=null;
             idNow=-10;
             idMax=-10;
             shouldStop = true;
-            text= text+" нет игрока";
+            text= text+" no player";
         }
 //        else{
 //            shouldStop=true;
@@ -115,15 +115,15 @@ public class PlayerStatsHud extends HudElement {
             //if(uuid!=null && player==null)player = (Player) getPlayerByUUID(uuid);
             //player = (Player) getPlayerByUUID(uuid);
             if (player == null) {
-                updateSize(renderer, "игрок null", false);
+                updateSize(renderer, "player is null", false);
                 setSize(width, height);
                 return;
             }
             if (mc.player == null) return;
 
-            String username_string = "Никнейм: " + player.getName().getString();
+            String username_string = "Username: " + player.getName().getString();
             updateSize(renderer, username_string, false);
-            String health_string = "Здоровье: " + player.getHealth();
+            String health_string = "Health: " + player.getHealth();
             updateSize(renderer, health_string, false);
 
 
@@ -132,7 +132,7 @@ public class PlayerStatsHud extends HudElement {
                 return;
             }
 
-            String ping_string = "Пинг: " + info.getLatency();
+            String ping_string = "Ping: " + info.getLatency();
             updateSize(renderer, ping_string, false);
 
             if (idNow != -10 && idMax != -10) {

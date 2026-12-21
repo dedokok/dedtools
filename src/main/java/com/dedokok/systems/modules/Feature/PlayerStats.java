@@ -93,9 +93,6 @@ public class PlayerStats extends Module {
             //System.out.println("пакет команды");
             findCommand(packet.command());
         }
-//        else{
-//            System.out.println("другой пакет: "+event.packet.getClass().getName());
-//        }
 
     }
 
@@ -139,9 +136,9 @@ public class PlayerStats extends Module {
         return null;
     }
 
-    public void sendResult(String username, UUID uuid){
-        mc.player.sendSystemMessage(Component.literal("Телепорт к "+username));
-    }
+//    public void sendResult(String username, UUID uuid){
+//        mc.player.sendSystemMessage(Component.literal("Teleport to "+username));
+//    }
     //@EventHandler
 //    private void onReceivePacket(PacketEvent.Receive event) {
 //        if (event.packet instanceof ClientboundSetTimePacket) {

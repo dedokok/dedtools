@@ -1,4 +1,4 @@
-package com.dedokok.systems.modules.Feature.AutoReveiver;
+package com.dedokok.systems.modules.Feature.AutoAnswerer;
 
 
 import com.dedokok.gui.WidgetScreen;
@@ -6,21 +6,21 @@ import com.dedokok.gui.WidgetScreen;
 import java.util.HashMap;
 import java.util.Map;
 
-public class AutoReceiveFactory {
+public class AutoAnswerFactory {
     private final Map<String, Factory> factories;
     public WidgetScreen screen = null;
 
-    public AutoReceiveFactory() {
+    public AutoAnswerFactory() {
         factories = new HashMap<>();
-        factories.put(AutoReceiveBlock.type, AutoReceiveBlock::new);
+        factories.put(AutoAnswerBlock.type, AutoAnswerBlock::new);
     }
 
-    public AutoReceiveBlock createInstruction(String name) {
+    public AutoAnswerBlock createInstruction(String name) {
         if (factories.containsKey(name)) return factories.get(name).create();
         return null;
     }
 
     private interface Factory {
-        AutoReceiveBlock create();
+        AutoAnswerBlock create();
     }
 }

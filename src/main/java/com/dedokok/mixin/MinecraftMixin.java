@@ -166,23 +166,6 @@ public abstract class MinecraftMixin implements IMinecraft {
         }
     }
 
-//    @Inject(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isItemEnabled(Lnet/minecraft/world/flag/FeatureFlagSet;)Z"))
-//    private void onStartUseItemHand(CallbackInfo ci, @Local(name = "heldItem") ItemStack heldItem) {
-//        FastUse fastUse = Modules.get().get(FastUse.class);
-//        if (fastUse.isActive()) {
-//            rightClickDelay = fastUse.getItemUseCooldown(heldItem);
-//        }
-//    }
-
-//    @Inject(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/InteractionHand;values()[Lnet/minecraft/world/InteractionHand;"), cancellable = true)
-//    private void onStartUseItemBeforeHands(CallbackInfo ci) {
-//        if (DedTools.EVENT_BUS.post(DoItemUseEvent.get()).isCancelled()) ci.cancel();
-//    }
-
-//    @ModifyExpressionValue(method = "startUseItem", at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;hitResult:Lnet/minecraft/world/phys/HitResult;", ordinal = 1, opcode = Opcodes.GETFIELD))
-//    private HitResult startUseItemMinecraftClientCrosshairTargetProxy(HitResult original) {
-//        return DedTools.EVENT_BUS.post(ItemUseCrosshairTargetEvent.get(original)).target;
-//    }
 
 
 
@@ -231,18 +214,6 @@ public abstract class MinecraftMixin implements IMinecraft {
         lastTime = time;
     }
 
-    // Multitask
-
-
-
-    // faster inputs
-
-    @Unique
-    private boolean isBreaking = false;
-
-
-
-    // Interface
 
     @Override
     public void meteor$rightClick() {
